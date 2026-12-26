@@ -1,0 +1,6 @@
+{
+  "name": "డిజిటల్ మన బడి — 3వ తరగతి",
+  "description": "MPMPS School Dagguluru offline-first PWA for AP SCERT Class 3 (తెలుగు, English, Maths, EVS) with integrated Textbook and Workbook activities, voice read-aloud, quizzes, Desa Geethalu, Great Personalities, and Student ID Card.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
