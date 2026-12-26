@@ -40,7 +40,6 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
     emoji: '📘',
     title: '3వ తరగతి · సెమిస్టర్ – 2 (భాషలు)',
     subtitle: 'తెలుగు వికాసం – 3 · English – Blossoms – 3',
-    image: '/images/class3/front/cover-languages.webp',
     speakLang: 'te-IN',
     paragraphs: [
       'ఆంధ్రప్రదేశ్ ప్రభుత్వ పాఠశాల విద్యాశాఖ — సమగ్ర శిక్ష & SCERT AP (LEAP) 3వ తరగతి సెమిస్టర్ 2 భాషల పాఠ్యపుస్తకం (తెలుగు వికాసం – 3 మరియు English – Blossoms – 3).',
@@ -93,6 +92,7 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
     emoji: '🪔',
     title: 'మా తెలుగు తల్లికి మల్లెపూదండ',
     subtitle: 'రచన: శంకరంబాడి సుందరాచారి (పేజీ ii)',
+    image: '/desageethalu/telugu-thalli.webp',
     speakLang: 'te-IN',
     verses: [
       {

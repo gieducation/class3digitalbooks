@@ -1,11 +1,11 @@
 import React, {useEffect, useState} from 'react';
 import {ArrowLeft, BookOpen, Lightbulb, ScrollText} from 'lucide-react';
 import {SpeakButton} from '../../components/SpeakButton';
+import {assetUrl} from '../../lib/assetUrl';
 import {stopSpeech} from '../../lib/audio';
 
-const base = import.meta.env.BASE_URL;
-const image = (name: string) => `${base}desageethalu/${name}.webp`;
-const audio = (name: string) => `${base}audio/${name}.mp3`;
+const image = (name: string) => assetUrl(`/desageethalu/${name}.webp`);
+const audio = (name: string) => assetUrl(`/audio/${name}.mp3`);
 
 const songs = [
   {id:'telugu-thalli', te:'మా తెలుగు తల్లికి', en:'Maa Telugu Thalliki', category:'తెలుగు గీతం', description:'మన తెలుగు భాష, సంస్కృతి, సంప్రదాయాలను గౌరవించే గీతం.', english:'A song celebrating Telugu language and culture.', tracks:[{label:'గీతం వినండి', lang:'te-IN' as const, file:'telugu-thalli'}]},
