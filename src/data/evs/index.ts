@@ -13,18 +13,22 @@ export const EVS_MISCONCEPTIONS: MisconceptionPoster[] = [
   {
     id: 'evs-mc-01',
     subject: 'evs',
-    subjectLabel: 'EVS · Class 3',
-    question: 'If you stand facing the rising Sun in the morning, which direction is behind you?',
+    subjectLabel: 'EVS · Misconception Poster (WB p. 190)',
+    question:
+      'Which of the following modes of transport is likely to be the OLDEST?',
     options: [
-      {label: 'A', text: 'East (తూర్పు)', pct: 18},
-      {label: 'B', text: 'West (పడమర)', pct: 56, isCorrect: true},
-      {label: 'C', text: 'North (ఉత్తరం)', pct: 14},
-      {label: 'D', text: 'South (దక్షిణం)', pct: 12},
+      {label: 'A', text: 'Bus', pct: 10},
+      {label: 'B', text: 'Horse back', pct: 38.9, isCorrect: true},
+      {label: 'C', text: 'Bullock cart', pct: 44},
+      {label: 'D', text: 'Airplane', pct: 7.1},
     ],
-    mistakeSummary: 'Students often swap Left/Right (North/South) with Front/Back (East/West).',
-    explanation: 'The correct answer is B) West. The Sun rises in the East, so facing it puts East in front and West directly behind you.',
+    mistakeSummary:
+      '44% of students chose Bullock cart — more than the correct answer (38.9%) — because they think carts are as old as animal riding.',
+    explanation:
+      'The correct answer is B) Horse back (38.9%). Humans first walked on foot, then rode domesticated animals like horses and buffaloes — long before the wheel was invented to build bullock carts.',
     correctionTips: [
-      'Play the morning playground compass game: stretch arms out facing the Sun to remember all four directions.',
+      'Evolution order: (1) Hunter-Gatherer → On foot; (2) Domestication of animals → Horse/buffalo back; (3) Community dweller → Horse/bullock carts (after wheel invention); (4) Modern Human → Car, bike, airplane.',
+      'Ask students: “Which came first — riding a horse or inventing the wooden wheel?”',
     ],
   },
 ];
