@@ -462,12 +462,11 @@ export const maC3U09Tb: TextbookLesson = {
   subject: 'maths',
   number: 'Unit 9',
   title: 'Measurements · కొలతలు',
-  subtitle: 'AP SCERT Class 3 · Maths Magic (Part 1: pp. 112–132)',
+  subtitle: 'AP SCERT Class 3 · Maths Magic (గణితంతో గమ్మత్తు)',
   pages: 'TB pp. 112–151',
-  focusBadge: 'Length · Weight · Capacity',
+  focusBadge: 'Length · Weight · Capacity · Time',
   lang: 'en-IN',
-  partStatus: 'partial',
-  continuedInPart: 'Part 6 (pp. 133–152)',
+  partStatus: 'complete',
   steps: [
     {
       id: 'tb1',
@@ -517,36 +516,123 @@ export const maC3U09Tb: TextbookLesson = {
     },
     {
       id: 'tb3',
-      label: 'Capacity (L, mL)',
+      label: 'Capacity (L & mL)',
       emoji: '🥤',
       card: {
         type: 'domain-map',
-        title: 'Capacity — Litres & Millilitres (pp. 130–132)',
+        title: 'Capacity — Litres & Millilitres (pp. 130–135)',
         rows: [
           {
-            domain: 'Meaning of Capacity',
-            activity: 'The amount of liquid a vessel can hold is called its capacity. Standard unit = Litre (L).',
+            domain: 'Meaning & Standard Rule',
+            activity: 'The amount of liquid a vessel can hold is its capacity. 1 Litre (L) = 1000 Millilitres (mL).',
           },
           {
-            domain: 'Measuring Jars',
-            activity: 'Oil, milk and water are measured with 1 L, 2 L, 5 L jars. Small amounts (syrup, honey, injection) use mL.',
+            domain: 'Compare Capacities (p. 133)',
+            activity: 'Water bottle ≈ 1 L | Water pot ≈ 5 L | Bucket ≈ 20 L | Overhead Sintex tank ≈ 500 L.',
           },
           {
-            domain: 'Compare Capacities (p. 132)',
-            activity: 'Water bottle ≈ 1 L | Bucket ≈ 5 L / 30 L | Overhead tank ≈ 500 L.',
+            domain: 'Small Liquids in mL (pp. 134–135)',
+            activity: 'A spoon holds ≈ 5 mL. Use measuring jars (100–500 mL) for shampoo sachet, coconut oil, milk packet, buttermilk & repellent refill.',
           },
         ],
       },
     },
     {
-      id: 'tb-cont',
-      label: 'Continued in Part 6',
-      emoji: '➡️',
+      id: 'tb4',
+      label: 'Time & Calendar',
+      emoji: '📅',
       card: {
-        type: 'continued',
-        nextPartLabel: 'Parts 6–10 (Maths pp. 133–152 & EVS pp. 153–261)',
-        pendingPages: 'TB pp. 133–152',
-        note: 'Remaining pages of Unit 9 (Measurements: Time/Calendar, Exercises & Mind Map) and all EVS lessons will be added when Parts 6–10 are uploaded.',
+        type: 'domain-map',
+        title: 'Calendar & Birth Certificate (pp. 136–139)',
+        rows: [
+          {
+            domain: 'July 2027 Calendar (p. 136)',
+            activity: 'June ends on 30th → next day is July 1! Find Sundays, Wednesdays, 3 days after July 22 (July 25) and August 1.',
+          },
+          {
+            domain: 'Dr. A.P.J. Abdul Kalam (p. 138)',
+            activity: 'Born: 15/10/1931 (Rameswaram, Tamil Nadu). Month 10 = October. Age on 15/10/2025 = 94 years. 11th President of India (2002–2007).',
+          },
+          {
+            domain: 'Project Work (p. 140)',
+            activity: 'Record birthdays of Mahatma Gandhi, Dr. B.R. Ambedkar, Pingali Venkaiah & Potti Sri Ramulu.',
+          },
+        ],
+      },
+    },
+    {
+      id: 'tb5',
+      label: 'Reading the Clock',
+      emoji: '🕒',
+      card: {
+        type: 'domain-map',
+        title: 'Clock — Hours & Minutes (pp. 140–147)',
+        rows: [
+          {
+            domain: 'Clock Hands',
+            activity: 'Short hand shows Hours (గంటలు). Long hand shows Minutes (నిమిషాలు). 1 hour = 60 minutes | 1 day = 24 hours.',
+          },
+          {
+            domain: 'Convert Hours to Minutes',
+            activity: '1 hr = 60 min | 2 hr = 120 min | 5 hr = 300 min | 10 hr = 600 min | 24 hr (1 day) = 1440 min.',
+          },
+          {
+            domain: 'Count by 5s (pp. 142–144)',
+            activity: 'Between 8 & 9 with long hand at 6 → 6 × 5 = 30 min → 08:30. Long hand at 5 → 07:25 | at 2 → 06:10 | at 4 → 08:20.',
+          },
+          {
+            domain: 'Exact Minute Marks (p. 146)',
+            activity: 'Each small tick = 1 minute. Between 5 & 6 at 2nd tick → 25 + 2 = 27 min → 09:27. At 2 + 3 ticks → 07:13.',
+          },
+        ],
+      },
+    },
+    {
+      id: 'tb6',
+      label: 'Improve Your Learning',
+      emoji: '✅',
+      card: {
+        type: 'tb-check',
+        title: 'Exercise-1 & Improve Your Learning (TB pp. 148–151)',
+        subtitle: 'Check length, weight, capacity, dates and clocks!',
+        items: [
+          {
+            kind: 'mcq',
+            id: 'm9-c1',
+            number: 1,
+            prompt: 'A shopkeeper uses _____ to measure weights. (p. 150)',
+            options: [
+              {label: 'A) Clock'},
+              {label: 'B) Measuring Tape'},
+              {label: 'C) Weighing Machine'},
+              {label: 'D) Ruler'},
+            ],
+            correctIndex: 2,
+          },
+          {
+            kind: 'mcq',
+            id: 'm9-c2',
+            number: 2,
+            prompt: 'A water can holds 15 litres. How many 500 mL bottles can be filled from it? (p. 150)',
+            options: [{label: 'A) 32'}, {label: 'B) 34'}, {label: 'C) 30'}, {label: 'D) 36'}],
+            correctIndex: 2,
+          },
+          {
+            kind: 'mcq',
+            id: 'm9-c3',
+            number: 3,
+            prompt: 'School prayer starts at 9:00 AM and lasts 15 minutes. What is the time now? (p. 150)',
+            options: [{label: 'A) 9:05'}, {label: 'B) 9:15'}, {label: 'C) 9:30'}, {label: 'D) 9:45'}],
+            correctIndex: 1,
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'm9-c4',
+            number: 4,
+            prompt: 'Quick Checks (pp. 148–151): 200 cm = ? m | 950 cm ribbon → how many 1 m ribbons? | 1 kg cotton vs 1000 g rice | 3 hours = ? min | Independence Day (DD/MM/YYYY) | 100 cm shelf = ? m',
+            answer: '2 m | 9 full ribbons (50 cm left) | Both are equal weight (1 kg = 1000 g) | 180 minutes | 15/08/1947 | 1 m. (Note: p. 148 English Q3 uses 50 L → 100 packets of 500 mL; p. 149 Telugu uses 10 L → 20 packets.)',
+          },
+        ],
       },
     },
   ],
