@@ -22,6 +22,7 @@ export const EVS_MISCONCEPTIONS: MisconceptionPoster[] = [
       {label: 'C', text: 'Bullock cart', pct: 44},
       {label: 'D', text: 'Airplane', pct: 7.1},
     ],
+    image: '/images/class3/posters/evs-mc-01.webp',
     mistakeSummary:
       '44% of students chose Bullock cart — more than the correct answer (38.9%) — because they think carts are as old as animal riding.',
     explanation:

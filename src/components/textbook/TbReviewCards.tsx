@@ -214,6 +214,21 @@ type DomainProps = {
 export const DomainMapCard: React.FC<DomainProps> = ({card, onComplete, isDone}) => (
   <div className="space-y-4">
     <h3 className="text-lg font-extrabold text-[#17302b]">{card.title}</h3>
+    {card.image && (
+      <figure className="overflow-hidden rounded-2xl border border-[#cfe5d7] bg-white p-2 shadow-sm">
+        <img
+          src={assetUrl(card.image)}
+          alt={card.imageCaption ?? card.title}
+          loading="lazy"
+          className="mx-auto max-h-72 w-auto rounded-xl object-contain"
+        />
+        {card.imageCaption && (
+          <figcaption className="mt-1.5 text-center text-[11px] font-bold text-[#496959]">
+            {card.imageCaption}
+          </figcaption>
+        )}
+      </figure>
+    )}
     <div className="overflow-x-auto rounded-2xl border border-[#cfe5d7]">
       <table className="w-full text-left text-xs sm:text-sm">
         <thead className="bg-[#e6f4ea] text-[#17302b]">

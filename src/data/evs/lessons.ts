@@ -19,6 +19,7 @@ export const evsLesson07: UnitLesson = {
         type: 'match',
         title: 'Builders & Animal/Bird/Insect Shelters (WB W2 & W4, pp. 90–99)',
         instruction: 'Connect each helper or living being to their role or shelter.',
+        image: '/images/class3/evs/evs-l07-animals.webp',
         pairs: [
           {id: 'b1', left: 'Architect', right: 'Draws the house plan & design'},
           {id: 'b2', left: 'Plumber', right: 'Fixes water pipes & taps'},
@@ -131,6 +132,7 @@ export const evsLesson08: UnitLesson = {
         type: 'match',
         title: 'Match Vehicle Drivers, Signals & Travel Terms (WB W2–W4)',
         instruction: 'Connect each vehicle or travel term to its exact match.',
+        image: '/images/class3/evs/evs-l08-signals.webp',
         pairs: [
           {id: 'd1', left: 'Bus', right: 'Driver'},
           {id: 'd2', left: 'Train', right: 'Loco pilot'},
@@ -277,6 +279,7 @@ export const evsLesson10: UnitLesson = {
         type: 'match',
         title: 'Match Indian Sports Champions (WB W5, pp. 160–164)',
         instruction: 'Connect each champion to their sport.',
+        image: '/images/class3/evs/evs-l10-champions.webp',
         pairs: [
           {id: 's1', left: 'P.V. Sindhu', right: 'Badminton'},
           {id: 's2', left: 'Dommaraju Gukesh', right: 'Chess'},
@@ -291,7 +294,8 @@ export const evsLesson10: UnitLesson = {
       emoji: '⭐',
       block: {
         type: 'quiz',
-        title: 'Games We Play Assessment (WB pp. 168–171)',
+        title: 'Games We Play Assessment (WB pp. 168–171) & Healthy Child Poster (p. 191)',
+        image: '/images/class3/posters/evs-healthy-games.webp',
         questions: [
           {id: 'q1', prompt: 'WB: The materials used to play a game (bat, ball, racket) are called:', options: ['Rules', 'Players', 'Equipment'], correctIndex: 2},
           {id: 'q2', prompt: 'WB: Why do games have rules?', options: ['To stop children playing', 'To make games fair for everyone', 'To cause fights'], correctIndex: 1},
@@ -326,6 +330,7 @@ export const evsLesson11: UnitLesson = {
         type: 'match',
         title: 'Directions, Corners & Map Symbols (WB W1–W4, pp. 172–185)',
         instruction: 'Connect each direction phrase or symbol clue to its meaning.',
+        image: '/images/class3/evs/evs-l11-corners.webp',
         pairs: [
           {id: 'd1', left: 'Go straight', right: 'Move forward'},
           {id: 'd2', left: 'Turn right', right: 'Move to the right side'},
@@ -346,6 +351,7 @@ export const evsLesson11: UnitLesson = {
         type: 'info-cards',
         title: 'Landmarks & Neighbourhood (WB W2–W3)',
         subtitle: 'A landmark is a well-known fixed place that helps us find our way.',
+        image: '/images/class3/evs/evs-l11-symbols.webp',
         cards: [
           {title: 'Neha’s Landmarks', subtitle: 'A big banyan tree and a small temple with a blue gate', emoji: '🌳'},
           {title: 'NOT a Landmark', subtitle: 'A small movable object like a pencil cannot be a landmark!', emoji: '✏️'},
@@ -361,6 +367,7 @@ export const evsLesson11: UnitLesson = {
       block: {
         type: 'quiz',
         title: 'Finding Our Way Assessment (WB pp. 186–189)',
+        image: '/images/class3/evs/evs-l11-cover.webp',
         questions: [
           {id: 'q1', prompt: 'WB: A big tree, school or temple used to identify a route is called a:', options: ['Toy', 'Landmark', 'Pencil'], correctIndex: 1},
           {id: 'q2', prompt: 'WB: Which of the following is NOT a landmark?', options: ['Big banyan tree', 'Temple with blue gate', 'Hospital', 'Pencil'], correctIndex: 3},

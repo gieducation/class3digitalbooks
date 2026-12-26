@@ -18,6 +18,8 @@ export const evsC3L07Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Shelters, Kutcha & Pucca Houses (pp. 154–159)',
+        image: '/images/class3/evs/evs-l07-cover.webp',
+        imageCaption: 'Lesson 7: Shelters — Types of Houses (TB p. 154)',
         rows: [
           {
             domain: 'What is a Shelter?',
@@ -99,6 +101,8 @@ export const evsC3L07Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Animal, Bird & Insect Shelters (pp. 170–176)',
+        image: '/images/class3/evs/evs-l07-animals.webp',
+        imageCaption: 'Animal & bird shelters (TB p. 170)',
         rows: [
           {
             domain: 'Domestic Animals',
@@ -173,6 +177,8 @@ export const evsC3L08Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Road Transport & Traffic Rules (pp. 182–191)',
+        image: '/images/class3/evs/evs-l08-cover.webp',
+        imageCaption: 'Lesson 8: Means of Transport (TB p. 182)',
         rows: [
           {
             domain: 'Road Vehicles',
@@ -200,6 +206,8 @@ export const evsC3L08Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Rail, Air, Water & Special Vehicles (pp. 192–201)',
+        image: '/images/class3/evs/evs-l08-signals.webp',
+        imageCaption: 'Road signs & traffic safety signals (TB p. 190)',
         rows: [
           {
             domain: 'Rail Transport',
@@ -276,6 +284,8 @@ export const evsC3L09Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Communication — Past to Present (pp. 204–211)',
+        image: '/images/class3/evs/evs-l09-cover.webp',
+        imageCaption: 'Lesson 9: Ways We Communicate (TB p. 204)',
         rows: [
           {
             domain: 'What is Communication?',
@@ -379,6 +389,8 @@ export const evsC3L10Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Types of Games & Traditional Sports (pp. 220–231)',
+        image: '/images/class3/evs/evs-l10-cover.webp',
+        imageCaption: 'Lesson 10: Games We Play (TB p. 220)',
         rows: [
           {
             domain: 'Outdoor Games (బయట ఆటలు)',
@@ -406,6 +418,8 @@ export const evsC3L10Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Benefits, Champions & Team Spirit (pp. 232–239)',
+        image: '/images/class3/evs/evs-l10-champions.webp',
+        imageCaption: 'Indian sports champions (TB p. 232)',
         rows: [
           {
             domain: 'Sports Champions (pp. 232–234)',
@@ -473,6 +487,8 @@ export const evsC3L11Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Neighbourhood, 4 Directions & 4 Corners (pp. 242–249)',
+        image: '/images/class3/evs/evs-l11-corners.webp',
+        imageCaption: 'Four main directions and four corners (TB p. 248)',
         rows: [
           {
             domain: 'Neighbourhood',
@@ -496,6 +512,8 @@ export const evsC3L11Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Landmarks, Symbols, Compass & GPS (pp. 250–255)',
+        image: '/images/class3/evs/evs-l11-symbols.webp',
+        imageCaption: 'Map symbols, compass and GPS (TB p. 253)',
         rows: [
           {
             domain: 'Landmarks (గుర్తింపు ప్రదేశాలు)',

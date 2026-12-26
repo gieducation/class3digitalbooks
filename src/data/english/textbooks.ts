@@ -18,6 +18,8 @@ export const enC3U05Tb: TextbookLesson = {
       card: {
         type: 'listen-story',
         title: 'Activity 1 — Let us Interact (p. 51)',
+        image: '/images/class3/english/en-u05-cover.webp',
+        imageAlt: 'The Good Samaritan — Let us Interact (p. 51)',
         prompts: [
           'How many children do you see in the picture?',
           'What are the girls on the left side doing?',
@@ -177,6 +179,8 @@ export const enC3U06Tb: TextbookLesson = {
       card: {
         type: 'listen-story',
         title: 'Do Good And Reap Good (pp. 65–66)',
+        image: '/images/class3/english/en-u06-cover.webp',
+        imageAlt: 'Do Good And Reap Good — Malli in the valley (p. 64)',
         prompts: ['In life, whatever we do, we get back the same.'],
         story: [
           'Once, there lived a boy named Malli with his mother, in a valley surrounded by beautiful hills and trees. On Saturday, the weekly fair took place.',
@@ -222,6 +226,8 @@ export const enC3U06Tb: TextbookLesson = {
       card: {
         type: 'rhyme',
         title: 'The Moon — Eliza Lee Cabot Follen (p. 73)',
+        image: '/images/class3/english/en-u06-moon.webp',
+        imageCaption: 'The Moon — Poem illustration (p. 73)',
         focusLetters: ['M', 'O', 'O', 'N'],
         outcomes: ['Rhyming words: moon–soon, there–air, lamp–camp, week–beak, bow–sow, grown–shown, round–found.'],
         lines: [
@@ -320,6 +326,8 @@ export const enC3U07Tb: TextbookLesson = {
       card: {
         type: 'listen-story',
         title: 'Hardwork Always Pays Off (pp. 78–79)',
+        image: '/images/class3/english/en-u07-cover.webp',
+        imageAlt: 'Hardwork Always Pays Off — Grasshopper and Ants (p. 77)',
         prompts: ['Glossary: gather (collect), advised (suggested), season (period of a year), foolish (stupid), enjoy (take joy), realise (understand clearly).'],
         story: [
           'Once, there was a grasshopper who loved to sing and dance instead of working. One day he met some ants going in a line gathering food for the coming rainy season.',
@@ -436,6 +444,8 @@ export const enC3U08Tb: TextbookLesson = {
       card: {
         type: 'listen-story',
         title: 'King Sibi And The Dove (pp. 89–90)',
+        image: '/images/class3/english/en-u08-cover.webp',
+        imageAlt: 'King Sibi And The Dove (p. 88)',
         prompts: ['Glossary: generous (kind), chase (run after to catch), prey (food), starve (die from lack of food), provide (offer), portion (share), charity (helping needy people).'],
         story: [
           'King Sibi was a very kind and generous ruler, known for keeping his word. One day, a dove flew into his court and sat on his lap, begging for protection from an eagle chasing it.',

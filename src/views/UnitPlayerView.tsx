@@ -180,27 +180,53 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
 
       case 'sort':
         return (
-          <SortingGame
-            title={b.title}
-            instruction={b.instruction}
-            buckets={b.buckets}
-            items={b.items}
-            lang={lesson.lang}
-            onComplete={completeCurrent}
-            onToast={onToast}
-          />
+          <div className="space-y-3">
+            {b.image && (
+              <div className="overflow-hidden rounded-2xl border border-[#d6e8dc] bg-white p-2">
+                <img
+                  src={assetUrl(b.image)}
+                  alt={b.title}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="mx-auto max-h-64 w-full rounded-xl object-contain"
+                />
+              </div>
+            )}
+            <SortingGame
+              title={b.title}
+              instruction={b.instruction}
+              buckets={b.buckets}
+              items={b.items}
+              lang={lesson.lang}
+              onComplete={completeCurrent}
+              onToast={onToast}
+            />
+          </div>
         );
 
       case 'match':
         return (
-          <MatchingGame
-            title={b.title}
-            instruction={b.instruction}
-            pairs={b.pairs}
-            lang={lesson.lang}
-            onComplete={completeCurrent}
-            onToast={onToast}
-          />
+          <div className="space-y-3">
+            {b.image && (
+              <div className="overflow-hidden rounded-2xl border border-[#d6e8dc] bg-white p-2">
+                <img
+                  src={assetUrl(b.image)}
+                  alt={b.title}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="mx-auto max-h-64 w-full rounded-xl object-contain"
+                />
+              </div>
+            )}
+            <MatchingGame
+              title={b.title}
+              instruction={b.instruction}
+              pairs={b.pairs}
+              lang={lesson.lang}
+              onComplete={completeCurrent}
+              onToast={onToast}
+            />
+          </div>
         );
 
       case 'pair-grids':
@@ -258,25 +284,51 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
 
       case 'quiz':
         return (
-          <QuizActivity
-            title={b.title}
-            instruction={b.instruction}
-            questions={b.questions}
-            lang={lesson.lang}
-            onComplete={completeCurrent}
-            onToast={onToast}
-          />
+          <div className="space-y-3">
+            {b.image && (
+              <div className="overflow-hidden rounded-2xl border border-[#d6e8dc] bg-white p-2">
+                <img
+                  src={assetUrl(b.image)}
+                  alt={b.title}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="mx-auto max-h-64 w-full rounded-xl object-contain"
+                />
+              </div>
+            )}
+            <QuizActivity
+              title={b.title}
+              instruction={b.instruction}
+              questions={b.questions}
+              lang={lesson.lang}
+              onComplete={completeCurrent}
+              onToast={onToast}
+            />
+          </div>
         );
 
       case 'word-search':
         return (
-          <WordSearchGame
-            title={b.title}
-            spec={b.spec}
-            lang={lesson.lang}
-            onComplete={completeCurrent}
-            onToast={onToast}
-          />
+          <div className="space-y-3">
+            {b.image && (
+              <div className="overflow-hidden rounded-2xl border border-[#d6e8dc] bg-white p-2">
+                <img
+                  src={assetUrl(b.image)}
+                  alt={b.title}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="mx-auto max-h-64 w-full rounded-xl object-contain"
+                />
+              </div>
+            )}
+            <WordSearchGame
+              title={b.title}
+              spec={b.spec}
+              lang={lesson.lang}
+              onComplete={completeCurrent}
+              onToast={onToast}
+            />
+          </div>
         );
 
       case 'trace': {
@@ -387,14 +439,27 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
 
       case 'clock-practice':
         return (
-          <ClockPracticeGame
-            title={b.title}
-            instruction={b.instruction}
-            tasks={b.tasks}
-            lang={lesson.lang}
-            onComplete={completeCurrent}
-            onToast={onToast}
-          />
+          <div className="space-y-3">
+            {b.image && (
+              <div className="overflow-hidden rounded-2xl border border-[#d6e8dc] bg-white p-2">
+                <img
+                  src={assetUrl(b.image)}
+                  alt={b.title}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="mx-auto max-h-64 w-full rounded-xl object-contain"
+                />
+              </div>
+            )}
+            <ClockPracticeGame
+              title={b.title}
+              instruction={b.instruction}
+              tasks={b.tasks}
+              lang={lesson.lang}
+              onComplete={completeCurrent}
+              onToast={onToast}
+            />
+          </div>
         );
 
       default:

@@ -16,6 +16,7 @@ export const MATHS_MISCONCEPTIONS: MisconceptionPoster[] = [
       {label: 'C', text: '20 coins', pct: 11.7},
       {label: 'D', text: '22 coins', pct: 22.7},
     ],
+    image: '/images/class3/posters/ma-mc-01.webp',
     mistakeSummary:
       'Over 22% of students directly picked Rs. 22 as 22 coins instead of dividing the price by the coin value (₹2).',
     explanation:
@@ -37,6 +38,7 @@ export const MATHS_MISCONCEPTIONS: MisconceptionPoster[] = [
       {label: 'C', text: '5 faces, 6 vertices, 9 edges', pct: 48, isCorrect: true},
       {label: 'D', text: '5 faces, 5 vertices, 5 edges', pct: 14},
     ],
+    image: '/images/class3/posters/ma-mc-02.webp',
     mistakeSummary:
       'Students often miscount hidden edges or vertices when looking at a flat 2D drawing of a 3D triangular prism.',
     explanation:
@@ -58,6 +60,7 @@ export const MATHS_MISCONCEPTIONS: MisconceptionPoster[] = [
       {label: 'C', text: 'Minute hand at 3 (reading 10-min intervals)', pct: 8.5},
       {label: 'D', text: 'Hour hand straight on 12, minute hand on 6', pct: 25.3},
     ],
+    image: '/images/class3/posters/ma-mc-03.webp',
     mistakeSummary:
       'About 25.3% of learners placed the hour hand directly on 12 at 12:30, forgetting that the hour hand moves steadily between 12 and 1 as minutes pass.',
     explanation:

@@ -15,6 +15,7 @@ export const ENGLISH_MISCONCEPTIONS: MisconceptionPoster[] = [
       {label: 'C', text: 'more', pct: 24.5},
       {label: 'D', text: 'them', pct: 9.7},
     ],
+    image: '/images/class3/posters/en-mc-01.webp',
     mistakeSummary:
       'The "r" sound at the end of both "more" and "there" can cause confusion when students focus only on the ending consonant letter instead of the vowel sound.',
     explanation:

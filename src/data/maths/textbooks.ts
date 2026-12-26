@@ -18,6 +18,8 @@ export const maC3U05Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: '5.1 Colourful Bouquets & Division Terms (pp. 2–5)',
+        image: '/images/class3/maths/ma-u05-bouquets.webp',
+        imageCaption: '18 roses arranged in bouquets of 6 → 18 ÷ 6 = 3 (TB p. 2)',
         rows: [
           {
             domain: 'Malli & Yadaiah',
@@ -49,6 +51,8 @@ export const maC3U05Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: '5.2 Relation Between × and ÷ (pp. 6–9)',
+        image: '/images/class3/maths/ma-u05-triangles.webp',
+        imageCaption: 'Multiplication–Division fact triangles (WB p. 5)',
         rows: [
           {
             domain: '2 Division Facts',
@@ -208,6 +212,8 @@ export const maC3U06Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Sharing Laddoos, Dosa & Dilpasand (pp. 42–55)',
+        image: '/images/class3/maths/ma-u06-fractions.webp',
+        imageCaption: 'Sharing equally into halves (1/2) and quarters (1/4) (TB p. 42)',
         rows: [
           {
             domain: 'Half — 1/2 (సగం)',
@@ -284,6 +290,8 @@ export const maC3U07Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Toy Stall & Grandfather’s Tally Marks (pp. 68–75)',
+        image: '/images/class3/maths/ma-u07-toys.webp',
+        imageCaption: 'Ramana’s Toy Stall at the village fair (TB p. 70)',
         rows: [
           {
             domain: 'Ramana’s Toys (p. 70)',
@@ -307,6 +315,8 @@ export const maC3U07Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Balloon Shooting Game Results (TB p. 76)',
+        image: '/images/class3/maths/ma-u07-balloons.webp',
+        imageCaption: 'Balloon shooting tally chart (TB p. 76)',
         rows: [
           {domain: 'Father', activity: '3 successful shots (|||)'},
           {domain: 'Ramana', activity: '2 successful shots (||)'},
@@ -365,6 +375,8 @@ export const maC3U08Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Viewing Objects from Different Sides (pp. 86–89)',
+        image: '/images/class3/maths/ma-u08-views.webp',
+        imageCaption: 'Top (T), Side (S) and Front (F) views (WB p. 40)',
         rows: [
           {domain: 'Raju (Front View)', activity: 'Sees the front of the school bag on the table.'},
           {domain: 'Vani (Side View)', activity: 'Sees the side view of the school bag.'},
@@ -379,6 +391,8 @@ export const maC3U08Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Faces (ముఖాలు), Edges (అంచులు) & Vertices (శీర్షాలు) (pp. 90–95)',
+        image: '/images/class3/maths/ma-u08-3d-shadows.webp',
+        imageCaption: '3D objects and their shadows (WB p. 44)',
         rows: [
           {domain: 'Edge & Vertex', activity: 'Where 2 faces meet = Edge (అంచు). Where 2+ edges meet = Corner/Vertex (మూల/శీర్షం).'},
           {domain: 'Cube / Cuboid (dice, brick)', activity: '6 faces, 12 edges, 8 vertices (corners).'},
@@ -409,6 +423,8 @@ export const maC3U08Tb: TextbookLesson = {
       card: {
         type: 'listen-story',
         title: 'Symmetry (సౌష్ఠవం) — Amaravati Stupa (pp. 104–107)',
+        image: '/images/class3/maths/ma-u08-stupa.webp',
+        imageAlt: 'Symmetrical Amaravati Stupa illustration (TB p. 104)',
         prompts: [
           'The Amaravati Stupa in Guntur district (built during the Satavahana period) is famous for its symmetrical design.',
           'Ravi drew half of the Stupa and used a mirror to show his sister Leela the complete symmetrical picture!',
@@ -475,6 +491,8 @@ export const maC3U09Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Ramani’s Birthday — Measuring Length (pp. 112–121)',
+        image: '/images/class3/maths/ma-u09-pencils.webp',
+        imageCaption: 'Measuring pencils on a cm ruler (WB p. 56): Red 10, Green 3, Orange 6, Brown 4, Blue 6 cm',
         rows: [
           {
             domain: 'Why Standard Units?',
@@ -498,6 +516,8 @@ export const maC3U09Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Weight & Different Balances (pp. 122–129)',
+        image: '/images/class3/maths/ma-u09-race.webp',
+        imageCaption: '100 m running race positions (WB p. 60)',
         rows: [
           {
             domain: 'Laddoo Ingredients',
@@ -521,6 +541,8 @@ export const maC3U09Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Capacity — Litres & Millilitres (pp. 130–135)',
+        image: '/images/class3/maths/ma-u09-pots.webp',
+        imageCaption: 'Comparing capacities: Pot A (12 L) & Pot B (24 L) (WB p. 70)',
         rows: [
           {
             domain: 'Meaning & Standard Rule',
@@ -544,6 +566,8 @@ export const maC3U09Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Calendar & Birth Certificate (pp. 136–139)',
+        image: '/images/class3/maths/ma-u09-cal2020.webp',
+        imageCaption: 'August 2020 calendar reading practice (WB p. 74)',
         rows: [
           {
             domain: 'July 2027 Calendar (p. 136)',
@@ -567,6 +591,8 @@ export const maC3U09Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Clock — Hours & Minutes (pp. 140–147)',
+        image: '/images/class3/maths/ma-u09-clocks.webp',
+        imageCaption: 'Reading analog clock faces (WB p. 78)',
         rows: [
           {
             domain: 'Clock Hands',

@@ -228,6 +228,44 @@ export const enUnit05: UnitLesson = {
         },
       },
     },
+    {
+      id: 'w5-10',
+      label: 'Worksheet 5.10: Self-Reflection',
+      emoji: '🌟',
+      block: {
+        type: 'quiz',
+        title: 'Worksheet 5.10: Self-Reflections (WB p. 51)',
+        instruction: 'Kindness Self-Check: Help when someone is sad, stop to help a friend, and be kind to everyone. Examples of helper words: “Are you okay?” and “I’ll help!”',
+        questions: [
+          {
+            id: 'en5-w10-1',
+            prompt: '1. Who finally stopped to help the injured traveller?',
+            options: [
+              'A) A priest who was in a hurry to get to the temple.',
+              'B) A neighbour who lived in the very next house.',
+              'C) A Samaritan man who showed kindness to a stranger.',
+            ],
+            correctIndex: 2,
+          },
+          {
+            id: 'en5-w10-2',
+            prompt: '2. What is the main lesson we learn from “The Good Samaritan”?',
+            options: [
+              'A) Only help people who are your best friends.',
+              'B) Being a ‘neighbour’ means showing kindness and mercy to everyone, even people who are different from us.',
+              'C) It is okay to walk past someone in need if you are busy.',
+            ],
+            correctIndex: 1,
+          },
+          {
+            id: 'en5-w10-3',
+            prompt: '3. If you see someone spilling water or getting an answer wrong, choose to:',
+            options: ['Laugh', 'Walk away', 'Help them fix it'],
+            correctIndex: 2,
+          },
+        ],
+      },
+    },
   ],
 };
 
@@ -310,6 +348,23 @@ export const enUnit06: UnitLesson = {
       },
     },
     {
+      id: 'w6-3',
+      label: 'Worksheet 6.3: Sequence & Sentences',
+      emoji: '🔢',
+      block: {
+        type: 'quiz',
+        title: 'Worksheet 6.3: Story Sequence & Sentences (WB p. 58)',
+        instruction: 'Correct story order: (1) Once there lived a boy named Malli → (2) Mother did not give money → (3) Ran out & shouted → (4) Heard echo → (5) Mother laughed & told him to speak good words → (6) Happy & learned good words come back.',
+        questions: [
+          {id: 'en6-w3-1', prompt: '1. Malli’s mother _____ when she heard his story.', options: ['laughed', 'cried'], correctIndex: 0},
+          {id: 'en6-w3-2', prompt: '2. Malli went back and shouted, “I _____ you!”', options: ['love', 'hate'], correctIndex: 0},
+          {id: 'en6-w3-3', prompt: '3. After shouting, Malli heard an _____ repeating his words.', options: ['image', 'echo'], correctIndex: 1},
+          {id: 'en6-w3-4', prompt: '4. The boy _____ his mother when he got home.', options: ['hugged', 'pushed'], correctIndex: 0},
+          {id: 'en6-w3-5', prompt: '5. Rearrange: “mother / laughed / His / aloud”', options: ['His mother laughed aloud.', 'Mother his aloud laughed.'], correctIndex: 0},
+        ],
+      },
+    },
+    {
       id: 'w6-4',
       label: 'Worksheet 6.4: Opposites',
       emoji: '↔️',
@@ -368,6 +423,21 @@ export const enUnit06: UnitLesson = {
       },
     },
     {
+      id: 'w6-7',
+      label: 'Worksheet 6.7: Dialogue & Intro',
+      emoji: '🗣️',
+      block: {
+        type: 'info-cards',
+        title: 'Worksheet 6.7: Market Dialogue & Friend Introduction (WB p. 62)',
+        subtitle: 'Clue box: vegetables, money, tomatoes, welcome, how much',
+        cards: [
+          {title: 'Customer → Seller', subtitle: '“Show me some vegetables.” · “How much?” (₹20/kg)', emoji: '🥕'},
+          {title: 'Completing the Sale', subtitle: '“Ok, here are the tomatoes.” · “Here is the money.” · “You are welcome.”', emoji: '🍅'},
+          {title: 'Introduce Raju (Friend)', subtitle: 'Dad! This is my friend. His name is Raju. He is in Class Three. His father is a farmer. Every Sunday we play cricket.', emoji: '🤝'},
+        ],
+      },
+    },
+    {
       id: 'w6-8',
       label: 'Worksheet 6.8: Chinnari’s Gift',
       emoji: '🎁',
@@ -407,6 +477,46 @@ export const enUnit06: UnitLesson = {
             },
           ],
         },
+      },
+    },
+    {
+      id: 'w6-9',
+      label: 'Worksheet 6.9: Valley Echo',
+      emoji: '⛰️',
+      block: {
+        type: 'reading',
+        title: 'Worksheet 6.9: Read and Answer (WB p. 64)',
+        passage: {
+          title: 'Malli and the Valley Echo',
+          lines: [
+            'A young boy named Malli once got angry with his mother and ran out to a quiet valley. He shouted, “That is not fair!” into the mountains, and was surprised to hear the same words echoed back.',
+            'Thinking a bad boy was hiding there, he ran home to tell his mother. She smiled and told him to shout kind words instead. When Malli shouted, “I love you!” the valley echoed the sweet words back.',
+          ],
+          questions: [
+            {id: 'en6-w9-1', prompt: '1. What did Malli shout first?', options: ['A) I am hungry.', 'B) That is not fair!', 'C) Hello!', 'D) I am a king.'], correctIndex: 1},
+            {id: 'en6-w9-2', prompt: '2. Why was Malli afraid when he heard the echo?', options: ['A) Mother followed him', 'B) A monster', 'C) Afraid of dark', 'D) Thought a bad boy was hiding in the valley'], correctIndex: 3},
+            {id: 'en6-w9-3', prompt: '3. What did his mother tell him to shout the second time?', options: ['A) I am sorry', 'B) Please help me', 'C) I love you', 'D) Go away'], correctIndex: 2},
+            {id: 'en6-w9-4', prompt: '4. What is an “echo”?', options: ['A) A bird', 'B) A secret language', 'C) The sound of your own voice coming back to you', 'D) Name of a boy'], correctIndex: 2},
+            {id: 'en6-w9-5', prompt: '5. Moral of the story:', options: ['A) Never go alone', 'B) If we do good, good will come back to us.', 'C) Shout loudly'], correctIndex: 1},
+          ],
+        },
+      },
+    },
+    {
+      id: 'w6-10',
+      label: 'Worksheet 6.10: Kindness Seeds',
+      emoji: '🌱',
+      block: {
+        type: 'quiz',
+        title: 'Worksheet 6.10: Self-Reflections — Kindness Seeds (WB p. 65)',
+        questions: [
+          {id: 'en6-w10-1', prompt: '1. How do you feel when you help someone?', options: ['A) Grumpy and tired', 'B) Happy and warm inside', 'C) Nothing'], correctIndex: 1},
+          {id: 'en6-w10-2', prompt: '2. If you help a friend who trips and falls, what might happen later?', options: ['A) That friend might help me when I have a hard day.', 'B) They will be mean.', 'C) Nothing ever happens.'], correctIndex: 0},
+          {id: 'en6-w10-3', prompt: '3. What “Good” can you “Reap” by being a nice person?', options: ['A) More homework', 'B) Having good friends who care about me', 'C) Getting in trouble'], correctIndex: 1},
+          {id: 'en6-w10-4', prompt: '4. You find a lost toy on the playground. The “Good” thing to do:', options: ['A) Hide it in backpack', 'B) Leave it', 'C) Give it to a teacher so the owner can find it'], correctIndex: 2},
+          {id: 'en6-w10-5', prompt: '5. Your mom is carrying heavy grocery bags. How can you help?', options: ['A) Hold the door open and offer to carry a small bag', 'B) Play video games', 'C) Ask about dinner ten times'], correctIndex: 0},
+          {id: 'en6-w10-6', prompt: '6. Why do good things even when no one is watching?', options: ['A) For a giant trophy', 'B) Because doing good makes us a better person on the inside', 'C) Scared of getting caught'], correctIndex: 1},
+        ],
       },
     },
     {
@@ -503,12 +613,45 @@ export const enUnit07: UnitLesson = {
       },
     },
     {
+      id: 'w7-2',
+      label: 'Worksheet 7.2: Antonyms',
+      emoji: '↔️',
+      block: {
+        type: 'quiz',
+        title: 'Worksheet 7.2: Opposites & Alphabetical Order (WB p. 74)',
+        questions: [
+          {id: 'en7-w2-1', prompt: '1. Opposite of “advised” (helped with good suggestion):', options: ['warned', 'misled', 'helped'], correctIndex: 1},
+          {id: 'en7-w2-2', prompt: '2. Opposite of “silly”:', options: ['wise', 'funny', 'playful'], correctIndex: 0},
+          {id: 'en7-w2-3', prompt: '3. Opposite of “far away”:', options: ['distant', 'long', 'nearby'], correctIndex: 2},
+          {id: 'en7-w2-4', prompt: '4. Opposite of “continued”:', options: ['stopped', 'stayed', 'repeated'], correctIndex: 0},
+          {id: 'en7-w2-5', prompt: '5. Opposite of “gather”:', options: ['collect', 'scatter', 'pick'], correctIndex: 1},
+        ],
+      },
+    },
+    {
+      id: 'w7-3',
+      label: 'Worksheet 7.3: Synonyms & Meanings',
+      emoji: '💡',
+      block: {
+        type: 'quiz',
+        title: 'Worksheet 7.3: Odd One Out & Meanings (WB p. 75)',
+        questions: [
+          {id: 'en7-w3-1', prompt: '1. Odd word out (not loud): Shout – Yell – Whisper – Call', options: ['Shout', 'Yell', 'Whisper', 'Call'], correctIndex: 2},
+          {id: 'en7-w3-2', prompt: '2. Odd word out (not collect): Gather – Collect – Pile up – Throw', options: ['Gather', 'Collect', 'Pile up', 'Throw'], correctIndex: 3},
+          {id: 'en7-w3-3', prompt: '3. Odd word out (not foolish): Foolish – Smart – Silly – Unwise', options: ['Foolish', 'Smart', 'Silly', 'Unwise'], correctIndex: 1},
+          {id: 'en7-w3-4', prompt: '4. Odd word out (not moving forward): Continue – Keep going – Stop – Proceed', options: ['Continue', 'Stop', 'Proceed'], correctIndex: 1},
+          {id: 'en7-w3-5', prompt: '5. Odd word out (not early): Early – Ahead of time – Soon – Late', options: ['Early', 'Soon', 'Late'], correctIndex: 2},
+        ],
+      },
+    },
+    {
       id: 'w7-4',
       label: 'Worksheet 7.4: Insect Word Search',
       emoji: '🔎',
       block: {
         type: 'word-search',
         title: 'Worksheet 7.4: Find the 10 Hidden Insects (WB p. 76)',
+        image: '/images/class3/english/en-u07-insects.webp',
         spec: {
           prompt: 'Find across or down: ANT, BUTTERFLY, BEE, CRICKET, DRAGONFLY, FLY, LADYBUG, MOSQUITO, MOTH, WASP.',
           grid: [
@@ -574,6 +717,22 @@ export const enUnit07: UnitLesson = {
             options: ['A) a, an', 'B) an, a', 'C) the, an', 'D) a, a'],
             correctIndex: 1,
           },
+        ],
+      },
+    },
+    {
+      id: 'w7-6',
+      label: 'Worksheet 7.6: Story Train',
+      emoji: '🚂',
+      block: {
+        type: 'quiz',
+        title: 'Worksheet 7.6: Story Train, Punctuation & Rearrange (WB p. 78)',
+        instruction: 'Story Train: (1) Beginning — Grasshopper sang & danced while ants worked. (2) Middle — Ants & squirrels warned him to gather food. (3) End — Rain came, grasshopper had nothing to eat & learned to work hard.',
+        questions: [
+          {id: 'en7-w6-1', prompt: '1. Punctuate: “where did you put the peanut butter”', options: ['Where did you put the peanut butter?', 'Where did you put the peanut butter.'], correctIndex: 0},
+          {id: 'en7-w6-2', prompt: '2. Punctuate: “do you want to play soccer with us”', options: ['Do you want to play soccer with us?', 'Do you want to play soccer with us.'], correctIndex: 0},
+          {id: 'en7-w6-3', prompt: '3. Rearrange: “season / The / rainy / far / is / away”', options: ['The rainy season is far away.', 'Rainy the season away is far.'], correctIndex: 0},
+          {id: 'en7-w6-4', prompt: '4. Rearrange: “grasshopper / The poor / nothing / had / to eat”', options: ['The poor grasshopper had nothing to eat.', 'Nothing had the poor grasshopper to eat.'], correctIndex: 0},
         ],
       },
     },

@@ -40,10 +40,15 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
     emoji: '📘',
     title: '3వ తరగతి · సెమిస్టర్ – 2 (భాషలు)',
     subtitle: 'తెలుగు వికాసం – 3 · English – Blossoms – 3',
+    image: '/images/class3/front/cover-languages.webp',
     speakLang: 'te-IN',
     paragraphs: [
       'ఆంధ్రప్రదేశ్ ప్రభుత్వ పాఠశాల విద్యాశాఖ — సమగ్ర శిక్ష & SCERT AP (LEAP) 3వ తరగతి సెమిస్టర్ 2 భాషల పాఠ్యపుస్తకం (తెలుగు వికాసం – 3 మరియు English – Blossoms – 3).',
       'First Published 2020 · New Impression 2021, 2022, 2023, 2024, 2025, 2026 · Free distribution by Government of Andhra Pradesh.',
+    ],
+    gallery: [
+      {image: '/images/class3/front/cover-languages.webp', caption: 'భాషల పాఠ్యపుస్తకం (తెలుగు & English)'},
+      {image: '/images/class3/front/cover-nonlang.webp', caption: 'గణితం & పరిసరాల విజ్ఞానం (Maths & EVS)'},
     ],
     subjectTable: [
       {sno: '1', subject: 'తెలుగు వికాసం – 3', pages: '1 – 48'},
@@ -215,6 +220,7 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
     label: 'భావనాపటం',
     emoji: '🧠',
     title: 'భావనా పటం — 3వ తరగతి తెలుగు వికాసం (పేజీ 48)',
+    image: '/images/class3/front/mindmap-te.webp',
     groupedBullets: [
       {group: '6. మేమే మేకపిల్ల', items: ['పరస్పర సహకారం', 'సర్వనామాలు · భ్రమక పదాలు', 'వన్యప్రాణి సంరక్షణ చట్టం-1972']},
       {group: '7. పద్యరత్నాలు', items: ['9 నీతి పద్యాలు', 'క్రియా పదాలు · జంటపదాలు', 'జానపద కళ: కోలాటం']},
@@ -255,6 +261,7 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
     label: 'English Mind Map',
     emoji: '🧠',
     title: 'Blossoms – 3 Mind Map (p. 100)',
+    image: '/images/class3/front/mindmap-en.webp',
     speakLang: 'en-IN',
     groupedBullets: [
       {group: 'Unit 5: The Good Samaritan', items: ['Kindness & Compassion', 'Opposites · Regular Past Verbs', 'Mother Teresa Listening Input']},
@@ -307,6 +314,7 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
     label: 'Maths Mind Map',
     emoji: '🧠',
     title: 'CLASS_3_MATHS_SEM-2 Mind Map (TB p. 152)',
+    image: '/images/class3/front/mindmap-ma.webp',
     groupedBullets: [
       {group: 'Division & Fractions (CG-1)', items: ['Dividend, Divisor, Quotient, Remainder', '× and ÷ link, 3-digit ÷ 1-digit, estimation, even/odd', 'Equal parts, half (1/2) & quarter (1/4)']},
       {group: 'Data Handling & Geometry (CG-2, CG-4/5)', items: ['Reading data with pictures & tally marks', 'Top/front/side views, roll/slide, 3D faces/edges/vertices', '2D shapes (square, rectangle, triangle) & symmetry']},
@@ -332,6 +340,12 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
     label: 'EVS Mind Map',
     emoji: '🧠',
     title: 'Grade 3 EVS (Sem 2) Overview & Transport Mind Map (pp. 258–261)',
+    image: '/images/class3/front/mindmap-evs.webp',
+    gallery: [
+      {image: '/images/class3/front/evs-poster-transport.webp', caption: 'Transport Evolution & Overview (TB p. 260)'},
+      {image: '/images/class3/front/evs-poster-games.webp', caption: 'Games & Sports Overview (TB p. 261)'},
+      {image: '/images/class3/posters/evs-healthy-games.webp', caption: 'Healthy Child Through Games (WB p. 191)'},
+    ],
     groupedBullets: [
       {group: 'CG-1 to CG-3 (Surroundings & Safety)', items: ['House types, climates & construction professions', 'Land, water & air transport; traffic rules & road safety', 'Olden vs modern communication; phone safety']},
       {group: 'CG-4 (Sensitivity & Well-being)', items: ['Animal, bird & insect shelters; protect sparrows', 'Care for homeless people & disaster relief camps', 'Healthy child through games, equality & team spirit']},

@@ -18,6 +18,8 @@ export const teC3L06Tb: TextbookLesson = {
       card: {
         type: 'listen-story',
         title: 'చిత్రం చూడండి – ఆలోచించి మాట్లాడండి (పేజీ 1)',
+        image: '/images/class3/telugu/te-l06-cover.webp',
+        imageAlt: 'మేమే మేకపిల్ల — చిత్రం చూడండి (పేజీ 1)',
         prompts: [
           'చిత్రంలో ఎవరెవరు ఉన్నారు? వారేమి చేస్తున్నారు? (తాతయ్యకు సహాయం, కిందపడిన స్నేహితుడికి చేయి అందించడం, మొక్కలకు నీరు పోయడం)',
           'చిత్రంలోని సన్నివేశాల గురించి మాట్లాడండి.',
@@ -70,6 +72,8 @@ export const teC3L06Tb: TextbookLesson = {
       card: {
         type: 'listen-story',
         title: 'మేమే మేకపిల్ల — కథ ముగింపు (పేజీలు 3–4)',
+        image: '/images/class3/telugu/te-l06-story.webp',
+        imageAlt: 'మేమే మేకపిల్ల కథ సన్నివేశం (పేజీ 3)',
         prompts: ['పరస్పర సహకారం లేకపోతే కష్టకాలంలో ఎవరూ సహాయం చేయరని మేమే తెలుసుకుంది.'],
         story: [
           'ఢిల్లీలో మేమేకి రాజుగారి వంటమనిషి ఎదురయ్యాడు. “నేను రాజు దగ్గరే ఉంటా, చూపిస్తా” అని చంకనెత్తుకుని వంటగదిలో ఒక పెద్ద నీళ్ళ కాగులో పెట్టి మూతపెట్టాడు. మరొకడు వచ్చి కాగును పొయ్యి మీదెక్కించి మంట రాజేశాడు.',
@@ -225,6 +229,8 @@ export const teC3L07Tb: TextbookLesson = {
       card: {
         type: 'rhyme',
         title: 'వేమన శతకం — పద్యాలు 1 నుండి 4 (పేజీలు 13–14)',
+        image: '/images/class3/telugu/te-l07-cover.webp',
+        imageCaption: 'పద్యరత్నాలు — పాఠ్యపుస్తక ముఖచిత్రం (పేజీ 12)',
         focusLetters: ['వే', 'మ', 'న'],
         outcomes: [
           'వేమన (17–18 శతాబ్దాల మధ్య కాలం, కడప జిల్లా) పద్యాలను రాగయుక్తంగా పాడటం.',
@@ -375,6 +381,8 @@ export const teC3L08Tb: TextbookLesson = {
       card: {
         type: 'rhyme',
         title: 'మావూరి ఏరు — మధురాంతకం రాజారాం (పేజీలు 26–27)',
+        image: '/images/class3/telugu/te-l08-cover.webp',
+        imageCaption: 'మావూరి ఏరు — ప్రకృతి దృశ్యం (పేజీ 25)',
         focusLetters: ['ఏ', 'రు', 'గుం', 'డ్లు'],
         outcomes: [
           'మావూరి ఏరు గేయాన్ని రాగయుక్తంగా పాడటం.',
@@ -500,6 +508,8 @@ export const teC3L09Tb: TextbookLesson = {
       card: {
         type: 'listen-story',
         title: 'తొలి పండుగ — మాధవరం గ్రామ కథ (పేజీలు 37–38)',
+        image: '/images/class3/telugu/te-l09-cover.webp',
+        imageAlt: 'తొలి పండుగ — ఉగాది సంబరాలు (పేజీ 36)',
         prompts: [
           'ఉగాది తెలుగువారి తొలి పండుగ. అందరూ ఆనందంగా కలిసిమెలిసి జరుపుకుంటారు.',
         ],
@@ -547,6 +557,8 @@ export const teC3L09Tb: TextbookLesson = {
       card: {
         type: 'rhyme',
         title: 'సంక్రాంతి గేయకథ (పేజీ 39) & అందాల తోటలో (పేజీ 45)',
+        image: '/images/class3/telugu/te-l09-fair.webp',
+        imageCaption: 'మా ఊరి జాతర / పండుగ సన్నివేశం (పేజీ 46)',
         focusLetters: ['ఉ', 'గా', 'ది', 'సం', 'క్రాం', 'తి'],
         outcomes: ['కస్తూరి నరసింహమూర్తి రచించిన ‘పాపాయి సిరులు’ గేయసంపుటిలోని ‘అందాల తోటలో’ పాట.'],
         lines: [

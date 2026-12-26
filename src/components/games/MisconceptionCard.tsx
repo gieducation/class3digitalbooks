@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import {playChime} from '../../lib/audio';
+import {assetUrl} from '../../lib/assetUrl';
 import type {MisconceptionPoster} from '../../types/curriculum';
 
 interface MisconceptionCardProps {
@@ -32,9 +33,9 @@ export const MisconceptionCard: React.FC<MisconceptionCardProps> = ({poster}) =>
       {poster.image && (
         <div className="overflow-hidden rounded-2xl border border-[#dce6df] bg-white p-2">
           <img
-            src={poster.image}
+            src={assetUrl(poster.image)}
             alt={poster.subjectLabel}
-            className="mx-auto max-h-52 w-auto object-contain rounded-lg"
+            className="mx-auto max-h-60 w-auto object-contain rounded-lg"
           />
         </div>
       )}

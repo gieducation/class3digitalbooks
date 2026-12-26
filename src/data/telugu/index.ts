@@ -20,6 +20,7 @@ export const TELUGU_MISCONCEPTIONS: MisconceptionPoster[] = [
       {label: 'C', text: 'చెట్టు', pct: 8.0},
       {label: 'D', text: 'పులుపు', pct: 22.7, isCorrect: true},
     ],
+    image: '/images/class3/posters/te-mc-01.webp',
     mistakeSummary: 'విద్యార్థులు సాధారణ పదాన్ని భ్రమక పదంగా పొరపాటుపడ్డారు.',
     explanation:
       'సరైన సమాధానం D) పులుపు (22.7%). చిగురు, కాయలు, చెట్టు అనేవి వాక్యాన్ని సరిగ్గా పూరించే పదాలే అయినప్పటికీ అవి భ్రమక పదాలు కావు.',
@@ -39,6 +40,7 @@ export const TELUGU_MISCONCEPTIONS: MisconceptionPoster[] = [
       {label: 'C', text: 'వింతైన', pct: 6.4},
       {label: 'D', text: 'బలమైన', pct: 15.76},
     ],
+    image: '/images/class3/posters/te-mc-02.webp',
     mistakeSummary: '‘ప్రియమైన’ అనే పదానికి సరైన అర్థాన్ని గుర్తించడంలో పొరపాటుపడ్డారు.',
     explanation:
       'సరైన సమాధానం B) అనుంగు (65.45%). కొందరు ‘న’ అనే ప్రాసను చూసి వింతైన/బలమైన వంటి ఆప్షన్లను పొరపాటున ఎంచుకున్నారు.',
@@ -59,6 +61,7 @@ export const TELUGU_MISCONCEPTIONS: MisconceptionPoster[] = [
       {label: 'C', text: 'అంతులేని పోరాటం', pct: 12},
       {label: 'D', text: 'తన సైన్యానికి సరైన శిక్షణ ఇవ్వటం', pct: 62, isCorrect: true},
     ],
+    image: '/images/class3/posters/te-mc-03.webp',
     mistakeSummary: 'విద్యార్థులు గద్యం నుండి అడిగిన ప్రశ్నను పూర్తిగా అర్థం చేసుకోకుండా నీతికి దగ్గరగా ఉన్న ఎంపికను ఎంచుకున్నారు.',
     explanation:
       'సరైన సమాధానం D) తన సైన్యానికి సరైన శిక్షణ ఇవ్వటం (62%). గద్యం చివరిలో అజయుడు తన సైన్యానికి సరైన శిక్షణ ఇచ్చి యుద్ధం చేశాడని సూటిగా ఇవ్వబడింది.',

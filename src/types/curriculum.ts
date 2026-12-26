@@ -116,6 +116,7 @@ export type ActivityBlock =
       type: 'sort';
       title: string;
       instruction: string;
+      image?: string;
       buckets: SortBucket[];
       items: SortItem[];
     }
@@ -123,6 +124,7 @@ export type ActivityBlock =
       type: 'match';
       title: string;
       instruction: string;
+      image?: string;
       pairs: MatchPair[];
     }
   | {
@@ -158,11 +160,13 @@ export type ActivityBlock =
       type: 'quiz';
       title: string;
       instruction?: string;
+      image?: string;
       questions: QuizQuestion[];
     }
   | {
       type: 'word-search';
       title: string;
+      image?: string;
       spec: WordSearchSpec;
     }
   | {
@@ -208,6 +212,7 @@ export type ActivityBlock =
       type: 'clock-practice';
       title: string;
       instruction: string;
+      image?: string;
       tasks: {id: string; hour: number; minute: number; second: number; prompt?: string}[];
     };
 
