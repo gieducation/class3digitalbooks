@@ -28,20 +28,20 @@ const META: Record<
 > = {
   telugu: {
     title: 'తెలుగు — 3వ తరగతి',
-    subtitle: 'తెలుగు వికాసం – 3 · పాఠాలు 6–9 (TB పూర్తి!)',
+    subtitle: 'తెలుగు వికాసం – 3 · పాఠాలు 6–9 (TB & WB పూర్తి!)',
     emoji: '📖',
     accent: 'from-[#1b7a45] to-[#269658]',
-    batchHint: 'TB తెలుగు వికాసం – 3 Complete · WB త్వరలో',
-    sourceBook: 'Sem-2 Languages TB: తెలుగు వికాసం – 3 (pp. 1–48) COMPLETE',
+    batchHint: 'TB & WB తెలుగు వికాసం – 3 Complete',
+    sourceBook: 'Sem-2 Languages: TB (pp. 1–48) & WB సాధన (pp. 1–40) COMPLETE',
     pageCountLabel: 'పూర్తయింది',
   },
   english: {
     title: 'English — Class 3',
-    subtitle: 'Blossoms – 3 · Units 5–8 (TB Complete!)',
+    subtitle: 'Blossoms – 3 · Units 5–8 (TB & WB Complete!)',
     emoji: '🔤',
     accent: 'from-[#2466a8] to-[#3480cb]',
-    batchHint: 'TB Blossoms – 3 Complete · WB pending',
-    sourceBook: 'Sem-2 Languages TB: English Blossoms – 3 (pp. 49–108) COMPLETE',
+    batchHint: 'TB & WB Blossoms – 3 Complete',
+    sourceBook: 'Sem-2 Languages: TB (pp. 49–108) & WB (pp. 41–103) COMPLETE',
     pageCountLabel: 'Complete',
   },
   maths: {
