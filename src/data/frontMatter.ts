@@ -92,7 +92,7 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
     emoji: '🪔',
     title: 'మా తెలుగు తల్లికి మల్లెపూదండ',
     subtitle: 'రచన: శంకరంబాడి సుందరాచారి (పేజీ ii)',
-    image: '/desageethalu/telugu-thalli.webp',
+    image: '/images/class3/front/telugu-talli.webp',
     speakLang: 'te-IN',
     verses: [
       {
