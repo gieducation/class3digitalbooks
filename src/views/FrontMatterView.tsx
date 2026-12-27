@@ -96,7 +96,7 @@ export const FrontMatterView: React.FC<FrontMatterViewProps> = ({
                 key={sec.id}
                 type="button"
                 onClick={() => setActiveId(sec.id)}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold transition cursor-pointer whitespace-nowrap ${
+                className={`inline-flex max-w-full items-center gap-1.5 rounded-full px-3.5 py-2 text-center text-xs font-extrabold leading-tight transition cursor-pointer ${
                   active
                     ? 'bg-[#1b7a45] text-white shadow-sm'
                     : 'border border-[#cbe4d4] bg-white text-[#17302b] hover:bg-[#e6f4ea]'

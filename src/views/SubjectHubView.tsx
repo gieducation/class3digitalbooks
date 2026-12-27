@@ -169,35 +169,35 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
           role="tab"
           aria-selected={hubMode === 'tb'}
           onClick={() => setHubMode('tb')}
-          className={`flex min-h-[44px] items-center justify-center gap-2 rounded-xl py-2.5 px-3 text-xs sm:text-sm font-extrabold transition cursor-pointer whitespace-nowrap ${
+          className={`flex min-h-[44px] min-w-0 items-center justify-center gap-1.5 rounded-xl py-2.5 px-2.5 text-center text-xs sm:text-sm font-extrabold leading-tight transition cursor-pointer ${
             hubMode === 'tb'
               ? 'bg-[#2466a8] text-white shadow-sm'
               : 'text-[#2c4f6e] hover:bg-white/70'
           }`}
         >
           <BookOpen className="h-4 w-4 shrink-0" />
-          <span>పాఠ్యపుస్తకం (TB{tbReadyCount > 0 ? ` · ${tbReadyCount}` : ''})</span>
+          <span className="min-w-0">పాఠ్యపుస్తకం (TB{tbReadyCount > 0 ? ` · ${tbReadyCount}` : ''})</span>
         </button>
         <button
           type="button"
           role="tab"
           aria-selected={hubMode === 'wb'}
           onClick={() => setHubMode('wb')}
-          className={`flex min-h-[44px] items-center justify-center gap-2 rounded-xl py-2.5 px-3 text-xs sm:text-sm font-extrabold transition cursor-pointer whitespace-nowrap ${
+          className={`flex min-h-[44px] min-w-0 items-center justify-center gap-1.5 rounded-xl py-2.5 px-2.5 text-center text-xs sm:text-sm font-extrabold leading-tight transition cursor-pointer ${
             hubMode === 'wb'
               ? 'bg-[#1b7a45] text-white shadow-sm'
               : 'text-[#2b5240] hover:bg-white/70'
           }`}
         >
           <PencilLine className="h-4 w-4 shrink-0" />
-          <span>వర్క్‌బుక్ (WB{lessons.length > 0 ? ` · ${lessons.length}` : ''})</span>
+          <span className="min-w-0">వర్క్‌బుక్ (WB{lessons.length > 0 ? ` · ${lessons.length}` : ''})</span>
         </button>
       </div>
 
       {/* Compact uniform Front Matter quick bar for all 4 subjects */}
       {subject === 'telugu' && onOpenFrontMatter && (
         <div className="space-y-2">
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
             {[
               {id: 'cover', emoji: '📘', label: 'ముఖచిత్రం'},
               {id: 'index', emoji: '🗂️', label: 'విషయసూచిక'},
@@ -208,20 +208,20 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => onOpenFrontMatter(item.id)}
-                className="flex min-h-[42px] flex-1 min-w-[120px] items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-3 py-2 text-xs font-extrabold text-[#17302b] hover:bg-[#e6f4ea] transition cursor-pointer whitespace-nowrap"
+                className="flex min-h-[42px] sm:flex-auto min-w-0 items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-3 py-2 text-center text-xs font-extrabold leading-tight text-[#17302b] hover:bg-[#e6f4ea] transition cursor-pointer"
               >
-                <span>{item.emoji}</span>
-                <span>{item.label}</span>
+                <span className="shrink-0">{item.emoji}</span>
+                <span className="break-words">{item.label}</span>
               </button>
             ))}
             <button
               type="button"
               onClick={() => setShowMoreTe((v) => !v)}
               aria-expanded={showMoreTe}
-              className="flex min-h-[42px] items-center justify-center gap-1 rounded-2xl border border-[#b9dfc6] bg-[#eef8f1] px-3 py-2 text-xs font-extrabold text-[#1b7a45] hover:bg-[#dff2e6] transition cursor-pointer whitespace-nowrap"
+              className="col-span-2 sm:col-span-1 flex min-h-[42px] sm:flex-initial items-center justify-center gap-1 rounded-2xl border border-[#b9dfc6] bg-[#eef8f1] px-3.5 py-2 text-xs font-extrabold leading-tight text-[#1b7a45] hover:bg-[#dff2e6] transition cursor-pointer"
             >
               <span>మరిన్ని</span>
-              {showMoreTe ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+              {showMoreTe ? <ChevronUp className="h-3.5 w-3.5 shrink-0" /> : <ChevronDown className="h-3.5 w-3.5 shrink-0" />}
             </button>
           </div>
           {showMoreTe && (
@@ -237,7 +237,7 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => onOpenFrontMatter(item.id)}
-                  className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#d4e8db] bg-white px-2.5 py-2 text-xs font-extrabold text-[#17302b] hover:bg-[#e6f4ea] transition cursor-pointer whitespace-nowrap"
+                  className="flex min-h-[40px] min-w-0 items-center justify-center gap-1.5 rounded-xl border border-[#d4e8db] bg-white px-2.5 py-2 text-center text-xs font-extrabold leading-tight text-[#17302b] hover:bg-[#e6f4ea] transition cursor-pointer"
                 >
                   {item.emoji === 'flag' ? (
                     <svg viewBox="0 0 30 20" className="h-3 w-[18px] rounded-[2px] shrink-0" aria-hidden="true">
@@ -247,9 +247,9 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
                       <circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" strokeWidth="0.6" />
                     </svg>
                   ) : (
-                    <span>{item.emoji}</span>
+                    <span className="shrink-0">{item.emoji}</span>
                   )}
-                  <span>{item.label}</span>
+                  <span className="break-words">{item.label}</span>
                 </button>
               ))}
             </div>
@@ -259,36 +259,50 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
 
       {/* English / Maths / EVS uniform compact quick front-matter bar */}
       {subject !== 'telugu' && onOpenFrontMatter && (
-        <div className="flex flex-wrap gap-2">
+        <div
+          className={`grid gap-2 ${
+            subject === 'evs'
+              ? 'grid-cols-1 sm:grid-cols-3'
+              : subject === 'maths'
+                ? 'grid-cols-2 sm:grid-cols-4'
+                : 'grid-cols-2 sm:flex sm:flex-wrap'
+          }`}
+        >
           <button
             type="button"
             onClick={() => onOpenFrontMatter(`${subject === 'english' ? 'en' : subject === 'maths' ? 'ma' : 'evs'}-index`)}
-            className="flex min-h-[42px] flex-1 min-w-[110px] items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-3 py-2 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer whitespace-nowrap"
+            className="flex min-h-[44px] min-w-0 sm:flex-auto items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-2.5 py-2 text-center text-xs font-extrabold leading-tight text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer overflow-hidden"
           >
-            <span>📑</span>
-            {subject === 'english' ? (
-              <span>Contents</span>
-            ) : (
-              <BiText text={bi('Contents', 'విషయసూచిక')} inline />
-            )}
+            <span className="shrink-0">📑</span>
+            <span className="min-w-0">
+              {subject === 'english' ? (
+                'Contents'
+              ) : (
+                <BiText text={bi('Contents', 'విషయసూచిక')} />
+              )}
+            </span>
           </button>
           {subject === 'maths' && (
             <>
               <button
                 type="button"
                 onClick={() => onOpenFrontMatter('ma-goals')}
-                className="flex min-h-[42px] flex-1 min-w-[110px] items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-3 py-2 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer whitespace-nowrap"
+                className="flex min-h-[44px] min-w-0 items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-2.5 py-2 text-center text-xs font-extrabold leading-tight text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer overflow-hidden"
               >
-                <span>🎯</span>
-                <BiText text={bi('NEP & Goals', 'NEP లక్ష్యాలు')} inline />
+                <span className="shrink-0">🎯</span>
+                <span className="min-w-0">
+                  <BiText text={bi('NEP & Goals', 'NEP లక్ష్యాలు')} />
+                </span>
               </button>
               <button
                 type="button"
                 onClick={() => onOpenFrontMatter('ma-mindmap')}
-                className="flex min-h-[42px] flex-1 min-w-[110px] items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-3 py-2 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer whitespace-nowrap"
+                className="flex min-h-[44px] min-w-0 items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-2.5 py-2 text-center text-xs font-extrabold leading-tight text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer overflow-hidden"
               >
-                <span>🧠</span>
-                <BiText text={bi('Mind Map', 'భావనాపటం')} inline />
+                <span className="shrink-0">🧠</span>
+                <span className="min-w-0">
+                  <BiText text={bi('Mind Map', 'భావనాపటం')} />
+                </span>
               </button>
             </>
           )}
@@ -296,10 +310,12 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
             <button
               type="button"
               onClick={() => onOpenFrontMatter('evs-mindmap')}
-              className="flex min-h-[42px] flex-1 min-w-[140px] items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-3 py-2 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer whitespace-nowrap"
+              className="flex min-h-[44px] min-w-0 items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-2.5 py-2 text-center text-xs font-extrabold leading-tight text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer overflow-hidden"
             >
-              <span>🧠</span>
-              <BiText text={bi('Mind Map & Posters', 'భావనాపటం & పోస్టర్లు')} inline />
+              <span className="shrink-0">🧠</span>
+              <span className="min-w-0">
+                <BiText text={bi('Mind Map & Posters', 'భావనాపటం & పోస్టర్లు')} />
+              </span>
             </button>
           )}
           {subject === 'english' && (
@@ -307,25 +323,25 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenFrontMatter('en-goals')}
-                className="flex min-h-[42px] flex-1 min-w-[110px] items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-3 py-2 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer whitespace-nowrap"
+                className="flex min-h-[44px] min-w-0 sm:flex-auto items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-2.5 py-2 text-center text-xs font-extrabold leading-tight text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer overflow-hidden"
               >
-                <span>🎯</span>
+                <span className="shrink-0">🎯</span>
                 <span>NEP & Goals</span>
               </button>
               <button
                 type="button"
                 onClick={() => onOpenFrontMatter('en-mindmap')}
-                className="flex min-h-[42px] flex-1 min-w-[110px] items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-3 py-2 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer whitespace-nowrap"
+                className="flex min-h-[44px] min-w-0 sm:flex-auto items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-2.5 py-2 text-center text-xs font-extrabold leading-tight text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer overflow-hidden"
               >
-                <span>🧠</span>
+                <span className="shrink-0">🧠</span>
                 <span>Mind Map</span>
               </button>
               <button
                 type="button"
                 onClick={() => onOpenFrontMatter('en-duties')}
-                className="flex min-h-[42px] flex-1 min-w-[110px] items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-3 py-2 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer whitespace-nowrap"
+                className="flex min-h-[44px] min-w-0 sm:flex-auto items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-2.5 py-2 text-center text-xs font-extrabold leading-tight text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer overflow-hidden"
               >
-                <span>⚖️</span>
+                <span className="shrink-0">⚖️</span>
                 <span>Duties & RTE</span>
               </button>
             </>
@@ -333,7 +349,7 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
           <button
             type="button"
             onClick={() => onOpenFrontMatter('songs')}
-            className="flex min-h-[42px] flex-1 min-w-[100px] items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-3 py-2 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer whitespace-nowrap"
+            className="flex min-h-[44px] min-w-0 sm:flex-auto items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-2.5 py-2 text-center text-xs font-extrabold leading-tight text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer overflow-hidden"
           >
             <svg viewBox="0 0 30 20" className="h-3 w-[18px] rounded-[2px] shrink-0" aria-hidden="true">
               <rect width="30" height="6.6667" fill="#FF9933" />
@@ -341,11 +357,13 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
               <rect y="13.3333" width="30" height="6.6667" fill="#138808" />
               <circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" strokeWidth="0.6" />
             </svg>
-            {subject === 'english' ? (
-              <span>Anthem</span>
-            ) : (
-              <BiText text={bi('Songs & Pledge', 'గీతాలు & ప్రతిజ్ఞ')} inline />
-            )}
+            <span className="min-w-0">
+              {subject === 'english' ? (
+                'Anthem'
+              ) : (
+                <BiText text={bi('Songs & Pledge', 'గీతాలు & ప్రతిజ్ఞ')} />
+              )}
+            </span>
           </button>
         </div>
       )}
