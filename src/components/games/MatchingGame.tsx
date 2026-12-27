@@ -1,7 +1,9 @@
 import React, {useMemo, useState} from 'react';
+import {useMedium} from '../../hooks/useMedium';
 import {playChime, speakText} from '../../lib/audio';
+import {biSpeak, hasBi} from '../../lib/bilingual';
 import type {AppLang, MatchPair} from '../../types/curriculum';
-import {SpeakButton} from '../SpeakButton';
+import {BiSpeakButton, BiText} from '../BiText';
 
 interface MatchingGameProps {
   title: string;
@@ -20,9 +22,13 @@ export const MatchingGame: React.FC<MatchingGameProps> = ({
   onComplete,
   onToast,
 }) => {
+  const {medium} = useMedium();
   const [selectedLeft, setSelectedLeft] = useState<string | null>(null);
   const [matched, setMatched] = useState<string[]>([]);
   const [shakeRight, setShakeRight] = useState<string | null>(null);
+
+  const isBi = hasBi(title) || hasBi(instruction) || pairs.some((p) => hasBi(p.left) || hasBi(p.right));
+  const useTe = isBi ? medium === 'te' : lang === 'te-IN';
 
   const shuffledRight = useMemo(() => {
     const arr = [...pairs];
@@ -36,13 +42,15 @@ export const MatchingGame: React.FC<MatchingGameProps> = ({
   const handleLeft = (p: MatchPair) => {
     if (matched.includes(p.id)) return;
     setSelectedLeft(p.id);
-    speakText(p.speakText || p.left, lang, onToast);
+    const sp = biSpeak(p.speakText || p.left, medium, lang);
+    speakText(sp.text, sp.lang, onToast);
   };
 
   const handleRight = (p: MatchPair) => {
     if (matched.includes(p.id)) return;
     if (!selectedLeft) {
-      speakText(p.right, lang, onToast);
+      const sp = biSpeak(p.right, medium, lang);
+      speakText(sp.text, sp.lang, onToast);
       return;
     }
     if (selectedLeft === p.id) {
@@ -63,11 +71,15 @@ export const MatchingGame: React.FC<MatchingGameProps> = ({
   return (
     <div className="rounded-[22px] bg-white p-4 shadow-[0_3px_14px_rgba(27,122,69,0.12)] space-y-4">
       <div className="flex items-start justify-between gap-2">
-        <div>
-          <h3 className="text-lg font-extrabold text-[#1b7a45]">{title}</h3>
-          <p className="text-sm text-[#355246]">{instruction}</p>
+        <div className="min-w-0">
+          <h3 className="text-lg font-extrabold text-[#1b7a45]">
+            <BiText text={title} />
+          </h3>
+          <p className="text-sm text-[#355246] mt-0.5">
+            <BiText text={instruction} />
+          </p>
         </div>
-        <SpeakButton text={instruction} lang={lang} onToast={onToast} size="sm" />
+        <BiSpeakButton text={instruction} fallbackLang={lang} onToast={onToast} size="sm" />
       </div>
 
       <div className="grid grid-cols-2 gap-3">
@@ -85,13 +97,15 @@ export const MatchingGame: React.FC<MatchingGameProps> = ({
                   isDone
                     ? 'border-[#8fd1a8] bg-[#e6f4ea] text-[#1b7a45] opacity-80'
                     : active
-                    ? 'border-[#e0457b] bg-[#fff0f5] text-[#9b1c48] scale-[1.02]'
-                    : 'border-[#1b7a45] bg-white text-[#17302b] shadow-[0_3px_0_rgba(27,122,69,0.18)]'
+                      ? 'border-[#e0457b] bg-[#fff0f5] text-[#9b1c48] scale-[1.02]'
+                      : 'border-[#1b7a45] bg-white text-[#17302b] shadow-[0_3px_0_rgba(27,122,69,0.18)]'
                 }`}
               >
                 {p.leftEmoji && <span className="text-2xl shrink-0">{p.leftEmoji}</span>}
-                <span className="text-base leading-tight">{p.left}</span>
-                {isDone && <span className="ml-auto text-sm">✓</span>}
+                <span className="text-sm sm:text-base leading-tight min-w-0">
+                  <BiText text={p.left} />
+                </span>
+                {isDone && <span className="ml-auto text-sm shrink-0">✓</span>}
               </button>
             );
           })}
@@ -110,13 +124,15 @@ export const MatchingGame: React.FC<MatchingGameProps> = ({
                   isDone
                     ? 'border-[#8fd1a8] bg-[#e6f4ea] text-[#1b7a45] opacity-80'
                     : shakeRight === p.id
-                    ? 'animate-shake border-[#e0457b] bg-[#fff0f5]'
-                    : 'border-[#d6e4dc] bg-[#f8fcf9] text-[#17302b] hover:border-[#1b7a45]'
+                      ? 'animate-shake border-[#e0457b] bg-[#fff0f5]'
+                      : 'border-[#d6e4dc] bg-[#f8fcf9] text-[#17302b] hover:border-[#1b7a45]'
                 }`}
               >
                 {p.rightEmoji && <span className="text-2xl shrink-0">{p.rightEmoji}</span>}
-                <span className="text-base leading-tight">{p.right}</span>
-                {isDone && <span className="ml-auto text-sm">✓</span>}
+                <span className="text-sm sm:text-base leading-tight min-w-0">
+                  <BiText text={p.right} />
+                </span>
+                {isDone && <span className="ml-auto text-sm shrink-0">✓</span>}
               </button>
             );
           })}
@@ -125,7 +141,7 @@ export const MatchingGame: React.FC<MatchingGameProps> = ({
 
       {matched.length === pairs.length && (
         <div className="rounded-2xl bg-[#e6f4ea] p-3 text-center font-extrabold text-[#1b7a45]">
-          ⭐ {lang === 'te-IN' ? 'అద్భుతం! అన్నీ సరిగ్గా జతచేశావు!' : 'Awesome! All matched!'}
+          ⭐ {useTe ? 'అద్భుతం! అన్నీ సరిగ్గా జతచేశావు!' : 'Awesome! All matched!'}
         </div>
       )}
     </div>

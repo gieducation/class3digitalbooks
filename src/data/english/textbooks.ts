@@ -39,30 +39,39 @@ export const enC3U05Tb: TextbookLesson = {
     },
     {
       id: 'tb-story',
-      label: 'Let us Read (1–12)',
+      label: 'Let us Read (Full Story)',
       emoji: '📖',
       card: {
         type: 'listen-story',
         title: 'The Good Samaritan (pp. 52–54)',
         prompts: [
-          'Notice the bold glossary words as you read: robber, priest, Levite, compassion, Samaritan, utter, tender, inn, gesture.',
+          'Glossary: robber, priest, Levite, compassion, Samaritan, utter, tender, inn, gesture.',
+          'Golden thoughts: “We rise by lifting others.” · “Politeness is the flower of humanity.” · “Service to humanity is service to God.”',
         ],
         story: [
           'Once upon a time, an honest Jewish man lived in Jerusalem. One morning, he put some money in a bag and started his journey to Jericho.',
-          'Suddenly, a gang of robbers beat him up cruelly and took away all his money. The Jewish man was seriously wounded and was left on the road.',
-          'A Jewish priest passed by, and later a Levite came that way, but neither stopped to help him.',
-          'Then a Samaritan riding a donkey saw the wounded man and felt compassion for him. He gave him water, washed his wounds and bandaged them.',
-          'He took him to a nearby inn, paid the innkeeper to care for him, and promised to pay more when he returned. Soon the man recovered and always remembered the Samaritan’s kind gesture.',
+          'Suddenly, a gang of robbers attacked him, beat him up cruelly, took his money and clothes, and left him wounded on the side of the road.',
+          'A Jewish priest passed by and saw the hurt man. The man felt hopeful, yet the priest crossed the road and walked away without stopping.',
+          'Later, a Levite came that way. He too looked away and walked on without helping.',
+          'Then a Samaritan riding a donkey saw the wounded man and felt deep compassion. Although Samaritans and Jewish people did not usually get along, the Samaritan knelt down and spoke in a tender voice.',
+          'He gave the man water, washed his wounds and bandaged them. He lifted him onto his donkey and took him to a nearby inn.',
+          'He paid the innkeeper to care for the traveller until he recovered, promising to pay more when he returned. Soon the man went home safely and always remembered the Samaritan’s kind gesture.',
         ],
         questions: [
           {
             id: 'u5-s-q1',
-            prompt: 'Where did the Jewish man live?',
-            options: [{label: 'Jerusalem'}, {label: 'Jericho'}, {label: 'Kolkata'}],
+            prompt: 'Where was the Jewish man travelling?',
+            options: [{label: 'From Jerusalem to Jericho'}, {label: 'From Jericho to Jerusalem'}, {label: 'To Kolkata'}],
             correctIndex: 0,
           },
           {
             id: 'u5-s-q2',
+            prompt: 'How many people passed by without helping the wounded man?',
+            options: [{label: 'One'}, {label: 'Two (the priest and the Levite)'}, {label: 'Three'}],
+            correctIndex: 1,
+          },
+          {
+            id: 'u5-s-q3',
             prompt: 'Who finally felt compassion and helped the wounded man?',
             options: [{label: 'A Jewish Priest'}, {label: 'A Levite'}, {label: 'A Samaritan'}],
             correctIndex: 2,
@@ -72,17 +81,18 @@ export const enC3U05Tb: TextbookLesson = {
     },
     {
       id: 'tb-glossary',
-      label: 'Glossary & Opposites',
+      label: 'Glossary, Opposites & Verbs',
       emoji: '📚',
       card: {
         type: 'domain-map',
         title: 'Glossary & Opposites (p. 55) + Regular Verbs (p. 57)',
         rows: [
-          {domain: 'compassion / tender', activity: 'caring and kindness / soft and gentle'},
-          {domain: 'inn / gesture', activity: 'a hotel providing lodging for travellers / an action showing a particular feeling'},
-          {domain: 'Opposites (p. 55)', activity: 'open × close · after × before · near × far · stop × start · kind × cruel'},
-          {domain: 'Regular Verbs (V₁ → V₂)', activity: 'live → lived · start → started · open → opened · stop → stopped'},
-          {domain: 'Phonics — Let us Say (p. 58)', activity: 'owl, cow, howl, bow, loud, doubt, down, round, around, vowel, devour'},
+          {domain: 'utter / surely / fainting', activity: 'to say or speak / certainly, without a doubt / becoming very weak or losing consciousness'},
+          {domain: 'compassion / tender', activity: 'feeling sorry and wanting to help / gentle, kind and soft'},
+          {domain: 'inn / gesture', activity: 'a lodging house for travellers / an action showing a kind feeling'},
+          {domain: 'Opposites (p. 55)', activity: 'open × close · after × before · near × far · stop × start · kind × cruel · weak × strong · greedy × generous'},
+          {domain: 'Regular Past Verbs (V₁ → V₂)', activity: 'live → lived · start → started · open → opened · stop → stopped · plant → planted · wash → washed · clean → cleaned · visit → visited'},
+          {domain: 'Phonics — Let us Say (p. 58)', activity: 'owl – howl · cow – bow · loud – proud · doubt – shout · down – gown · round – around'},
         ],
       },
     },
@@ -94,11 +104,11 @@ export const enC3U05Tb: TextbookLesson = {
         type: 'listen-story',
         title: 'Activity 10 — Mother Teresa: A Symbol of Humanity (pp. 60–61)',
         prompts: [
-          '“A life not lived for Others is not a life.” — Also remember Good Samaritan Law (p. 59): Call 108 to help accident victims!',
+          '“A life not lived for others is not a life.” — Also remember the Good Samaritan Law (p. 59): Call 108 to help road accident victims!',
         ],
         story: [
-          'Mother Teresa was a kind lady who helped poor people in India. She came to Kolkata long ago and spent her life serving the needy.',
-          'She was given the Nobel Prize for peace. She is remembered for her love and care for others.',
+          'Mother Teresa was a kind lady who helped poor and sick people in India. She came to Kolkata long ago and spent her whole life serving the needy.',
+          'She was given the Nobel Prize for Peace. She is remembered all over the world for her love, compassion and care for others.',
         ],
         questions: [
           {
@@ -110,7 +120,7 @@ export const enC3U05Tb: TextbookLesson = {
           {
             id: 'u5-mt-q2',
             prompt: 'What prize did Mother Teresa receive for her good work?',
-            options: [{label: 'The Nobel Prize'}, {label: 'A certificate'}],
+            options: [{label: 'The Nobel Peace Prize'}, {label: 'A drawing certificate'}],
             correctIndex: 0,
           },
         ],
@@ -123,7 +133,7 @@ export const enC3U05Tb: TextbookLesson = {
       card: {
         type: 'tb-check',
         title: 'Unit 5 — Let us Practise (pp. 62–63)',
-        subtitle: 'Check your reading, vocabulary and grammar.',
+        subtitle: 'Check your reading, vocabulary, punctuation and grammar.',
         items: [
           {
             kind: 'mcq',
@@ -153,7 +163,7 @@ export const enC3U05Tb: TextbookLesson = {
             id: 'u5-c4',
             number: 4,
             prompt: 'Whom should you call in India when a person is severely injured on the road?',
-            answer: '108 (Ambulance)',
+            answer: '108 (Ambulance) — Good Samaritan Law protects helpers.',
           },
         ],
       },
@@ -174,19 +184,20 @@ export const enC3U06Tb: TextbookLesson = {
   steps: [
     {
       id: 'tb-story',
-      label: 'Let us Read',
+      label: 'Let us Read (Full Story)',
       emoji: '⛰️',
       card: {
         type: 'listen-story',
         title: 'Do Good And Reap Good (pp. 65–66)',
         image: '/images/class3/english/en-u06-cover.webp',
         imageAlt: 'Do Good And Reap Good — Malli in the valley (p. 64)',
-        prompts: ['In life, whatever we do, we get back the same.'],
+        prompts: ['Moral: Whatever we do and say, we get back the same in return.'],
         story: [
-          'Once, there lived a boy named Malli with his mother, in a valley surrounded by beautiful hills and trees. On Saturday, the weekly fair took place.',
-          'One Saturday, Malli asked his mother for ten rupees to buy an ice cream, but she did not give it. Angry, he ran to the valley and shouted, “That is not fair!” Soon he heard the same words echoed back.',
-          'Malli ran to his mother saying a bad boy was shouting at him. His mother laughed and told him to go back and shout, “I love you!”',
-          'When Malli heard “I love you!” echoed back, he felt happy, hugged his mother and learnt a new lesson: whatever we do, we get back the same.',
+          'Once, there lived a boy named Malli with his mother in a valley surrounded by beautiful hills and trees. Every Saturday, a weekly fair took place and people from nearby villages came to buy their daily needs.',
+          'Malli loved eating ice cream at the fair. One Saturday, he asked his mother for ten rupees, but she did not give it. His face turned red with anger.',
+          'He ran out to the valley and shouted, “That is not fair!” Soon he heard the very same words echoed back from the hills.',
+          'Malli felt afraid and ran home crying that a bad boy was shouting at him. His mother laughed aloud and asked him to go back and shout, “I love you!”',
+          'When Malli shouted “I love you!” the valley echoed the sweet words back. He ran home happily, hugged his mother and learnt a wonderful lesson: if we do good, good comes back to us.',
         ],
         questions: [
           {
@@ -201,20 +212,27 @@ export const enC3U06Tb: TextbookLesson = {
             options: [{label: 'She did not give him ₹10 for ice cream'}, {label: 'He lost his bag'}],
             correctIndex: 0,
           },
+          {
+            id: 'u6-q3',
+            prompt: 'What did Malli hear repeating his words in the valley?',
+            options: [{label: 'An echo'}, {label: 'A lion'}],
+            correctIndex: 0,
+          },
         ],
       },
     },
     {
       id: 'tb-vocab',
-      label: 'Glossary & Synonyms',
+      label: 'Glossary, Synonyms & Verbs',
       emoji: '📚',
       card: {
         type: 'domain-map',
         title: 'Glossary (p. 66), Synonyms (pp. 67–68) & Regular Verbs',
         rows: [
-          {domain: 'valley / echo / hug', activity: 'low area between hills / resound / embrace tightly to express affection'},
-          {domain: 'Synonyms (p. 67)', activity: 'little – small · happy – joyful · bad – evil · hate – dislike · afraid – scared'},
-          {domain: 'Regular Past (p. 68)', activity: 'live + d = lived · shout + ed = shouted · ask + ed = asked · laugh + ed = laughed'},
+          {domain: 'valley / echo / hug', activity: 'low area between hills / resound (voice bouncing back) / embrace tightly with affection'},
+          {domain: 'Synonyms (p. 67)', activity: 'little – small · happy – joyful · bad – evil · hate – dislike · afraid – scared · shout – yell · echo – resound · place – spot'},
+          {domain: 'Opposites (p. 67)', activity: 'happy × sad · little × big · new × old · love × hate · afraid × brave'},
+          {domain: 'Regular Past Verbs (p. 68)', activity: 'live → lived · shout → shouted · ask → asked · laugh → laughed · jump → jumped · smile → smiled · walk → walked · talk → talked · play → played'},
           {domain: 'Phonics (Activity 9, p. 72)', activity: 'peer, spear, clear, dear, cheer · tear, hear, severe, here, career'},
         ],
       },
@@ -277,7 +295,7 @@ export const enC3U06Tb: TextbookLesson = {
       card: {
         type: 'tb-check',
         title: 'Unit 6 — Let us Practise (pp. 75–76)',
-        subtitle: 'Check synonyms, tenses and comprehension.',
+        subtitle: 'Check synonyms, tenses, poem and punctuation.',
         items: [
           {
             kind: 'mcq',
@@ -302,6 +320,13 @@ export const enC3U06Tb: TextbookLesson = {
             prompt: 'Punctuate (p. 75): “on saturday the weekly fair takes place”',
             answer: 'On Saturday, the weekly fair takes place.',
           },
+          {
+            kind: 'reveal-answer',
+            id: 'u6-c4',
+            number: 4,
+            prompt: 'Punctuate (Check Point 3): “malli ran back home he hugged his mother”',
+            answer: 'Malli ran back home. He hugged his mother.',
+          },
         ],
       },
     },
@@ -321,18 +346,21 @@ export const enC3U07Tb: TextbookLesson = {
   steps: [
     {
       id: 'tb-story',
-      label: 'Let us Read',
+      label: 'Let us Read (Full Story)',
       emoji: '🦗',
       card: {
         type: 'listen-story',
         title: 'Hardwork Always Pays Off (pp. 78–79)',
         image: '/images/class3/english/en-u07-cover.webp',
         imageAlt: 'Hardwork Always Pays Off — Grasshopper and Ants (p. 77)',
-        prompts: ['Glossary: gather (collect), advised (suggested), season (period of a year), foolish (stupid), enjoy (take joy), realise (understand clearly).'],
+        prompts: ['Glossary: gather (collect), advised (gave good suggestion), season (period of a year), foolish (silly), enjoy (take joy), realise (understand clearly).'],
         story: [
-          'Once, there was a grasshopper who loved to sing and dance instead of working. One day he met some ants going in a line gathering food for the coming rainy season.',
-          'The ants advised him to gather food too, but he laughed and called them silly. Then he met squirrels gathering nuts for the rainy season and laughed at them as well.',
-          'When the rainy season started, the grasshopper had nothing to eat. Neither the ants nor the squirrels could share their meal. The poor grasshopper realised his mistake and started working hard.',
+          'Once, there was a lazy grasshopper who loved to sing and dance all day instead of working.',
+          'One day he met some hardworking ants walking in a long line, gathering grains of food for the coming rainy season.',
+          '“Shall I join you in singing and dancing?” he asked. The ants advised him to gather food too, but he laughed and called them silly.',
+          'Next he met squirrels gathering nuts for the rainy season and laughed at them as well.',
+          'When the rainy season finally arrived and lasted for many weeks, the grasshopper felt very hungry and had nothing to eat.',
+          'Neither the ants nor the squirrels had enough to spare. The poor grasshopper realised his mistake and promised to work hard for the future.',
         ],
         questions: [
           {
@@ -352,17 +380,18 @@ export const enC3U07Tb: TextbookLesson = {
     },
     {
       id: 'tb-grammar',
-      label: 'Word Chain & Articles',
+      label: 'Articles, Word Chain & Phonics',
       emoji: '🔤',
       card: {
         type: 'domain-map',
         title: 'Grammar — Articles (pp. 81–82) & Phonics (pp. 83–84)',
         rows: [
-          {domain: 'a', activity: 'Used before consonant sounds: a cat, a boy, a grasshopper.'},
-          {domain: 'an', activity: 'Used before vowel sounds: an apple, an ant, an insect.'},
-          {domain: 'the', activity: 'Used for something special or already known: the sun, the grasshopper.'},
+          {domain: 'a (consonant sound)', activity: 'a cat, a boy, a grasshopper, a rainy day, a bushy tail'},
+          {domain: 'an (vowel sound)', activity: 'an apple, an ant, an insect, an acorn, an error'},
+          {domain: 'the (specific / unique)', activity: 'the sun, the moon, the rainy season, the grasshopper (when mentioned again)'},
           {domain: 'Word Chain (p. 81)', activity: 'ant → tiger → rose → egg → God | peacock → kite → eagle → elephant → top'},
-          {domain: 'Let us Say (p. 84)', activity: 'Chair, Cheese, Chalk, Child, Chicken, Chain, Cherry, Chocolate, Catch, Beach'},
+          {domain: 'Compound “fly” Words', activity: 'housefly, dragonfly, butterfly, horsefly, blackfly, whitefly'},
+          {domain: 'Let us Say — “ch” (p. 84)', activity: 'Chair, Cheese, Chalk, Child, Chicken, Chain, Cherry, Chocolate, Catch, Beach'},
         ],
       },
     },
@@ -373,9 +402,9 @@ export const enC3U07Tb: TextbookLesson = {
       card: {
         type: 'listen-story',
         title: 'Listening Input — The Enormous Turnip (p. 84)',
-        prompts: ['Working together makes our work easy and fun!'],
+        prompts: ['Teamwork makes hard tasks easy and fun!'],
         story: [
-          'Once there was an old man who planted some turnip seeds. They grew into a very big turnip. The old man could not pull it out alone.',
+          'Once there was an old man who planted some turnip seeds. They grew into a very big turnip. The old man tried hard but could not pull it out alone.',
           'He called the old woman, then a boy and a girl to help. They all pulled together, and at last the enormous turnip came out with a pop!',
         ],
         questions: [
@@ -417,8 +446,15 @@ export const enC3U07Tb: TextbookLesson = {
             kind: 'reveal-answer',
             id: 'u7-c3',
             number: 3,
-            prompt: 'Fill in articles: “Once, there was _____ grasshopper. One day, he met _____ ant.”',
-            answer: 'a grasshopper, an ant',
+            prompt: 'Fill in articles: “Once, there was _____ grasshopper. One day, he met _____ ant and realised he made _____ error.”',
+            answer: 'a grasshopper, an ant, an error',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'u7-c4',
+            number: 4,
+            prompt: 'Punctuate (WB 7.6): “sarah and her dog went to the park on tuesday”',
+            answer: 'Sarah and her dog went to the park on Tuesday.',
           },
         ],
       },
@@ -439,19 +475,21 @@ export const enC3U08Tb: TextbookLesson = {
   steps: [
     {
       id: 'tb-story',
-      label: 'Let us Read',
+      label: 'Let us Read (Full Story)',
       emoji: '🕊️',
       card: {
         type: 'listen-story',
         title: 'King Sibi And The Dove (pp. 89–90)',
         image: '/images/class3/english/en-u08-cover.webp',
         imageAlt: 'King Sibi And The Dove (p. 88)',
-        prompts: ['Glossary: generous (kind), chase (run after to catch), prey (food), starve (die from lack of food), provide (offer), portion (share), charity (helping needy people).'],
+        prompts: ['Glossary: generous (kind), chase (run after), prey (food), starve (go hungry), provide (offer), portion (share), charity (helping needy people), sacrifice (giving up something valuable to help others).'],
         story: [
-          'King Sibi was a very kind and generous ruler, known for keeping his word. One day, a dove flew into his court and sat on his lap, begging for protection from an eagle chasing it.',
-          'The eagle arrived and demanded its prey. King Sibi promised not to let the eagle starve, so the eagle asked for a portion of the king’s own flesh equal in weight to the dove.',
-          'The king cut flesh from his body and put it on the weighing scale, yet the dove’s side remained heavier. Finally, King Sibi himself sat on the scale!',
-          'Suddenly, the dove and the eagle turned into Gods and praised the king’s charity, restoring his body as before.',
+          'King Sibi was a very kind and generous ruler, known for keeping his word. One day, while sitting in his court, a frightened dove flew in and sat on his lap.',
+          'An eagle was chasing the dove. King Sibi gently held the dove and promised, “Don’t be afraid, I shall take care of you.”',
+          'The eagle reached the court and demanded its rightful prey. King Sibi promised not to let the eagle starve, so the eagle asked for a portion of the king’s own flesh equal in weight to the dove.',
+          'The king ordered his servants to bring a weighing scale. He placed his flesh on the scale, yet even after many tries the dove’s side remained heavier.',
+          'Finally, King Sibi stepped onto the weighing scale himself to give his whole body and keep his promise!',
+          'Suddenly, the dove and the eagle turned into Gods! They were deeply satisfied with his charity and sacrifice, restored his body completely healthy, and praised his greatness forever.',
         ],
         questions: [
           {
@@ -462,6 +500,12 @@ export const enC3U08Tb: TextbookLesson = {
           },
           {
             id: 'u8-q2',
+            prompt: 'Why did King Sibi step onto the weighing scale himself?',
+            options: [{label: 'To keep his promise without letting the eagle starve'}, {label: 'To play a game'}],
+            correctIndex: 0,
+          },
+          {
+            id: 'u8-q3',
             prompt: 'What did the dove and the eagle turn into at the end?',
             options: [{label: 'Gods'}, {label: 'Fish'}],
             correctIndex: 0,
@@ -471,16 +515,16 @@ export const enC3U08Tb: TextbookLesson = {
     },
     {
       id: 'tb-grammar',
-      label: 'Prepositions & Opposites',
+      label: 'Prepositions, Opposites & Spelling',
       emoji: '📦',
       card: {
         type: 'domain-map',
         title: 'Vocabulary (p. 92), Spelling (p. 93) & Prepositions of Place',
         rows: [
           {domain: 'Opposites (p. 92)', activity: 'kind × cruel · same × different · high × low · heavy × light · gentle × rough'},
-          {domain: 'Bird Puzzle (p. 92)', activity: 'CROW · DOVE · PEACOCK · PARROT · KOEL'},
-          {domain: 'Spelling (p. 93)', activity: 'ea: feathers, eagle, heard, father · tion: portion, creation, question, vacation, action · ture: picture, adventure, nature'},
-          {domain: 'Prepositions of Place', activity: 'in, on, under, beside, in front of, behind'},
+          {domain: 'Bird Puzzle (p. 92)', activity: 'CROW · DOVE · PEACOCK · PARROT · KOEL · EAGLE · SPARROW'},
+          {domain: 'Spelling (p. 93)', activity: 'ea: feathers, eagle, heard · tion: portion, creation, question, vacation, action · ture: picture, adventure, nature'},
+          {domain: 'Prepositions of Place', activity: 'in, on, under, beside, in front of, behind, near'},
         ],
       },
     },
@@ -516,7 +560,7 @@ export const enC3U08Tb: TextbookLesson = {
       card: {
         type: 'tb-check',
         title: 'Unit 8 — Let us Practise (pp. 98–99)',
-        subtitle: 'Check prepositions, opposites and poem.',
+        subtitle: 'Check prepositions, opposites, poem and punctuation.',
         items: [
           {
             kind: 'mcq',
@@ -548,6 +592,13 @@ export const enC3U08Tb: TextbookLesson = {
             number: 4,
             prompt: 'Punctuate (p. 95): “what is the name of the king”',
             answer: 'What is the name of the king?',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'u8-c5',
+            number: 5,
+            prompt: 'Punctuate (WB 8.6): “don’t be afraid i shall take care of you”',
+            answer: 'Don’t be afraid, I shall take care of you.',
           },
         ],
       },

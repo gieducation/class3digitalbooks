@@ -2,6 +2,7 @@ import {ChevronRight, PencilLine} from 'lucide-react';
 import React, {useEffect, useState} from 'react';
 import {playChime, stopSpeech} from '../../lib/audio';
 import type {TextbookLesson} from '../../types/textbook';
+import {BiText} from '../BiText';
 import {LetterGridCard, PictureWordsCard, WordBankCard, WriteCreateCard} from './TbPracticeCards';
 import {ListenStoryCard, ReadCircleCard, RhymeCard} from './TbReadingCards';
 import {ContinuedCard, DomainMapCard, TbCheckCard} from './TbReviewCards';
@@ -169,7 +170,9 @@ export const TextbookPlayer: React.FC<TextbookPlayerProps> = ({
               }`}
             >
               <span>{done ? '⭐' : s.emoji}</span>
-              <span>{s.label}</span>
+              <span>
+                <BiText text={s.label} inline />
+              </span>
             </button>
           );
         })}

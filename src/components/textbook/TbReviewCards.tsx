@@ -1,9 +1,12 @@
 import {ArrowRight, PencilLine} from 'lucide-react';
 import React, {useState} from 'react';
+import {useMedium} from '../../hooks/useMedium';
 import {assetUrl} from '../../lib/assetUrl';
 import {playChime, speakText} from '../../lib/audio';
+import {biPlain, biSpeak} from '../../lib/bilingual';
 import type {AppLang} from '../../types/curriculum';
 import type {TextbookCard} from '../../types/textbook';
+import {BiSpeakButton, BiText} from '../BiText';
 
 type CheckProps = {
   card: Extract<TextbookCard, {type: 'tb-check'}>;
@@ -14,14 +17,22 @@ type CheckProps = {
 };
 
 export const TbCheckCard: React.FC<CheckProps> = ({card, lang, onComplete, isDone, onToast}) => {
+  const {medium} = useMedium();
   const [mcqState, setMcqState] = useState<Record<string, number>>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
 
   return (
     <div className="space-y-4">
-      <div>
-        <h3 className="text-lg font-extrabold text-[#17302b]">{card.title}</h3>
-        <p className="text-xs font-medium text-[#4f6a5c] mt-0.5">{card.subtitle}</p>
+      <div className="flex items-start justify-between gap-2">
+        <div>
+          <h3 className="text-lg font-extrabold text-[#17302b]">
+            <BiText text={card.title} />
+          </h3>
+          <p className="text-xs font-medium text-[#4f6a5c] mt-0.5">
+            <BiText text={card.subtitle} />
+          </p>
+        </div>
+        <BiSpeakButton text={card.title} fallbackLang={lang} onToast={onToast} size="sm" />
       </div>
 
       <div className="space-y-3">
@@ -33,10 +44,13 @@ export const TbCheckCard: React.FC<CheckProps> = ({card, lang, onComplete, isDon
                 key={item.id}
                 className="rounded-2xl border border-[#d6e8dc] bg-[#fffdf7] p-3.5 space-y-2.5"
               >
-                <p className="text-sm font-extrabold text-[#17302b]">
-                  <span className="text-[#1b7a45] tabular-nums mr-1.5">{item.number})</span>
-                  {item.prompt}
-                </p>
+                <div className="flex items-start justify-between gap-2">
+                  <p className="text-sm font-extrabold text-[#17302b] flex-1">
+                    <span className="text-[#1b7a45] tabular-nums mr-1.5">{item.number})</span>
+                    <BiText text={item.prompt} inline={false} />
+                  </p>
+                  <BiSpeakButton text={item.prompt} fallbackLang={lang} onToast={onToast} size="sm" />
+                </div>
                 {item.image && (
                   <img
                     src={assetUrl(item.image)}
@@ -81,7 +95,7 @@ export const TbCheckCard: React.FC<CheckProps> = ({card, lang, onComplete, isDon
                         )}
                         <span>
                           {isPicked ? (isCorrect ? '✓ ' : '✗ ') : ''}
-                          {opt.label}
+                          <BiText text={opt.label} />
                         </span>
                       </button>
                     );
@@ -169,25 +183,37 @@ export const TbCheckCard: React.FC<CheckProps> = ({card, lang, onComplete, isDon
           }
 
           const isOpen = !!revealed[item.id];
+          const spoken = biSpeak(item.answer, medium, lang);
           return (
             <div
               key={item.id}
               className="rounded-2xl border border-[#d6e8dc] bg-[#fffdf7] p-3.5 space-y-2"
             >
-              <p className="text-sm font-extrabold text-[#17302b]">
-                <span className="text-[#1b7a45] tabular-nums mr-1.5">{item.number})</span>
-                {item.prompt}
-              </p>
+              <div className="flex items-start justify-between gap-2">
+                <p className="text-sm font-extrabold text-[#17302b] flex-1">
+                  <span className="text-[#1b7a45] tabular-nums mr-1.5">{item.number})</span>
+                  <BiText text={item.prompt} />
+                </p>
+                <BiSpeakButton text={item.prompt} fallbackLang={lang} onToast={onToast} size="sm" />
+              </div>
               <button
                 type="button"
                 onClick={() => {
                   setRevealed((prev) => ({...prev, [item.id]: true}));
                   playChime('success');
-                  speakText(item.answer, lang, onToast);
+                  speakText(spoken.text, spoken.lang, onToast);
                 }}
                 className="rounded-xl bg-[#e6f4ea] border border-[#b9dfc6] px-3 py-1.5 text-xs sm:text-sm font-bold text-[#11522e] cursor-pointer text-left"
               >
-                {isOpen ? item.answer : 'సమాధానం చూడండి'}
+                {isOpen ? (
+                  <BiText text={item.answer} />
+                ) : medium === 'en' ? (
+                  'Show Answer'
+                ) : medium === 'te' ? (
+                  'సమాధానం చూడండి'
+                ) : (
+                  'Show Answer · సమాధానం చూడండి'
+                )}
               </button>
             </div>
           );
@@ -211,51 +237,82 @@ type DomainProps = {
   isDone: boolean;
 };
 
-export const DomainMapCard: React.FC<DomainProps> = ({card, onComplete, isDone}) => (
-  <div className="space-y-4">
-    <h3 className="text-lg font-extrabold text-[#17302b]">{card.title}</h3>
-    {card.image && (
-      <figure className="overflow-hidden rounded-2xl border border-[#cfe5d7] bg-white p-2 shadow-sm">
-        <img
-          src={assetUrl(card.image)}
-          alt={card.imageCaption ?? card.title}
-          loading="lazy"
-          className="mx-auto max-h-72 w-auto rounded-xl object-contain"
+export const DomainMapCard: React.FC<DomainProps> = ({card, onComplete, isDone}) => {
+  const {medium} = useMedium();
+  return (
+    <div className="space-y-4">
+      <div className="flex items-start justify-between gap-2">
+        <h3 className="text-lg font-extrabold text-[#17302b] flex-1">
+          <BiText text={card.title} />
+        </h3>
+        <BiSpeakButton
+          text={[card.title, ...card.rows.map((r) => `${biPlain(r.domain, medium)}: ${biPlain(r.activity, medium)}`)].join('. ')}
+          fallbackLang={medium === 'te' ? 'te-IN' : 'en-IN'}
+          size="sm"
+          showSpeed
         />
-        {card.imageCaption && (
-          <figcaption className="mt-1.5 text-center text-[11px] font-bold text-[#496959]">
-            {card.imageCaption}
-          </figcaption>
-        )}
-      </figure>
-    )}
-    <div className="overflow-x-auto rounded-2xl border border-[#cfe5d7]">
-      <table className="w-full text-left text-xs sm:text-sm">
-        <thead className="bg-[#e6f4ea] text-[#17302b]">
-          <tr>
-            <th className="px-3 py-2.5 font-extrabold w-2/5">రంగాలు (డొమైన్స్)</th>
-            <th className="px-3 py-2.5 font-extrabold">అంశాలు / భావనలు / కృత్యాలు</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-[#e6f0ea] bg-white">
-          {card.rows.map((r, i) => (
-            <tr key={i}>
-              <td className="px-3 py-2.5 font-extrabold text-[#1b7a45] align-top">{r.domain}</td>
-              <td className="px-3 py-2.5 text-[#253f35] leading-relaxed">{r.activity}</td>
+      </div>
+      {card.image && (
+        <figure className="overflow-hidden rounded-2xl border border-[#cfe5d7] bg-white p-2 shadow-sm">
+          <img
+            src={assetUrl(card.image)}
+            alt={biPlain(card.imageCaption ?? card.title, medium)}
+            loading="lazy"
+            className="mx-auto max-h-72 w-auto rounded-xl object-contain"
+          />
+          {card.imageCaption && (
+            <figcaption className="mt-1.5 text-center text-[11px] font-bold text-[#496959]">
+              <BiText text={card.imageCaption} />
+            </figcaption>
+          )}
+        </figure>
+      )}
+      <div className="overflow-x-auto rounded-2xl border border-[#cfe5d7]">
+        <table className="w-full text-left text-xs sm:text-sm">
+          <thead className="bg-[#e6f4ea] text-[#17302b]">
+            <tr>
+              <th className="px-3 py-2.5 font-extrabold w-1/3">
+                {medium === 'te' ? 'అంశం' : medium === 'en' ? 'Topic' : 'Topic / అంశం'}
+              </th>
+              <th className="px-3 py-2.5 font-extrabold">
+                {medium === 'te'
+                  ? 'వివరణ / ఉదాహరణలు / అభ్యాసాలు'
+                  : medium === 'en'
+                    ? 'Details / Worked Examples / Exercises'
+                    : 'Details & Examples / వివరణ & ఉదాహరణలు'}
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody className="divide-y divide-[#e6f0ea] bg-white">
+            {card.rows.map((r, i) => (
+              <tr key={i}>
+                <td className="px-3 py-2.5 font-extrabold text-[#1b7a45] align-top">
+                  <BiText text={r.domain} />
+                </td>
+                <td className="px-3 py-2.5 text-[#253f35] leading-relaxed whitespace-pre-line">
+                  <BiText text={r.activity} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <button
+        type="button"
+        onClick={onComplete}
+        className="w-full rounded-2xl bg-[#1b7a45] py-3 text-sm font-extrabold text-white shadow-[0_4px_0_#11522e] active:translate-y-0.5 cursor-pointer"
+      >
+        {isDone
+          ? medium === 'en'
+            ? '✅ Lesson Complete'
+            : '✅ పాఠ్యపుస్తకం పూర్తయింది'
+          : medium === 'en'
+            ? 'Mark Complete ⭐'
+            : 'పాఠం పూర్తి చేసాను ⭐'}
+      </button>
     </div>
-    <button
-      type="button"
-      onClick={onComplete}
-      className="w-full rounded-2xl bg-[#1b7a45] py-3 text-sm font-extrabold text-white shadow-[0_4px_0_#11522e] active:translate-y-0.5 cursor-pointer"
-    >
-      {isDone ? '✅ పాఠ్యపుస్తకం పూర్తయింది' : 'పాఠం పూర్తి చేసాను ⭐'}
-    </button>
-  </div>
-);
+  );
+};
 
 type ContinuedProps = {
   card: Extract<TextbookCard, {type: 'continued'}>;

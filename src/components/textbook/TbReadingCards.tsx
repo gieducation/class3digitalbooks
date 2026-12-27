@@ -1,9 +1,12 @@
 import {ChevronDown, ChevronUp} from 'lucide-react';
 import React, {useState} from 'react';
+import {useMedium} from '../../hooks/useMedium';
 import {assetUrl} from '../../lib/assetUrl';
 import {playChime, speakText} from '../../lib/audio';
+import {bi, biPlain, hasBi, splitBi} from '../../lib/bilingual';
 import type {AppLang} from '../../types/curriculum';
 import type {TextbookCard} from '../../types/textbook';
+import {BiSpeakButton, BiText} from '../BiText';
 import {SpeakButton} from '../SpeakButton';
 
 type RhymeProps = {
@@ -113,35 +116,51 @@ export const ListenStoryCard: React.FC<ListenStoryProps> = ({
   isDone,
   onToast,
 }) => {
+  const {medium} = useMedium();
   const [answers, setAnswers] = useState<Record<string, number>>({});
+
+  const allItems = [...card.prompts, ...(card.story ?? [])];
+  const anyBi = allItems.some((s) => hasBi(s));
+  const combinedEn = allItems.map((s) => splitBi(s).en).filter(Boolean).join(' ');
+  const combinedTe = allItems.map((s) => splitBi(s).te).filter(Boolean).join(' ');
+  const combinedBi = anyBi && combinedTe ? bi(combinedEn, combinedTe) : allItems.join(' ');
+
+  const storyEn = (card.story ?? []).map((s) => splitBi(s).en).filter(Boolean).join(' ');
+  const storyTe = (card.story ?? []).map((s) => splitBi(s).te).filter(Boolean).join(' ');
+  const storyBi = (card.story ?? []).some((s) => hasBi(s)) && storyTe ? bi(storyEn, storyTe) : (card.story ?? []).join(' ');
 
   const handleSelect = (qId: string, idx: number, correctIdx: number) => {
     setAnswers((prev) => ({...prev, [qId]: idx}));
     if (idx === correctIdx) {
       playChime('success');
-      onToast('శభాష్! సరైన సమాధానం 🌟');
+      onToast(medium === 'en' ? 'Great job! Correct answer 🌟' : 'శభాష్! సరైన సమాధానం 🌟');
     } else {
       playChime('retry');
-      onToast('మళ్ళీ కథ చదివి ప్రయత్నించండి!');
+      onToast(medium === 'en' ? 'Read again and try!' : 'మళ్ళీ కథ చదివి ప్రయత్నించండి!');
     }
   };
 
   return (
     <div className="space-y-4">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="text-lg font-extrabold text-[#17302b]">{card.title}</h3>
-        <SpeakButton
-          text={[...card.prompts, ...(card.story ?? [])].join(' ')}
-          lang={lang}
+        <h3 className="text-lg font-extrabold text-[#17302b] flex-1">
+          <BiText text={card.title} />
+        </h3>
+        <BiSpeakButton
+          text={combinedBi}
+          fallbackLang={lang}
           onToast={onToast}
           size="sm"
           showSpeed
         />
       </div>
 
-      <ul className="space-y-1.5 rounded-2xl border border-[#e3efe7] bg-[#f6fbf7] p-3.5 text-sm font-semibold text-[#234135]">
+      <ul className="space-y-2 rounded-2xl border border-[#e3efe7] bg-[#f6fbf7] p-3.5 text-sm font-semibold text-[#234135]">
         {card.prompts.map((p, i) => (
-          <li key={i}>• {p}</li>
+          <li key={i} className="flex items-start gap-1.5">
+            <span>•</span>
+            <span className="flex-1"><BiText text={p} /></span>
+          </li>
         ))}
       </ul>
 
@@ -149,7 +168,7 @@ export const ListenStoryCard: React.FC<ListenStoryProps> = ({
         <div className="overflow-hidden rounded-2xl border border-[#d6e8dc] bg-white p-1.5">
           <img
             src={assetUrl(card.image)}
-            alt={card.imageAlt ?? card.title}
+            alt={biPlain(card.imageAlt ?? card.title, medium)}
             referrerPolicy="no-referrer"
             className="mx-auto max-h-64 w-full rounded-xl object-contain"
           />
@@ -157,20 +176,23 @@ export const ListenStoryCard: React.FC<ListenStoryProps> = ({
       )}
 
       {card.story && card.story.length > 0 && (
-        <div className="space-y-2 rounded-2xl border border-[#eadfbe] bg-[#fffdf7] p-4">
+        <div className="space-y-2.5 rounded-2xl border border-[#eadfbe] bg-[#fffdf7] p-4">
           <div className="flex items-center justify-between gap-2">
-            <h4 className="text-sm font-extrabold text-[#7d5200]">చిత్రకథ</h4>
-            <SpeakButton
-              text={card.story.join(' ')}
-              lang={lang}
+            <h4 className="text-sm font-extrabold text-[#7d5200]">
+              {medium === 'en' ? 'Story / Reading' : medium === 'te' ? 'చిత్రకథ / పాఠం' : 'Story / చిత్రకథ'}
+            </h4>
+            <BiSpeakButton
+              text={storyBi}
+              fallbackLang={lang}
               onToast={onToast}
-              label="కథ వినండి"
+              labelEn="Listen"
+              labelTe="కథ వినండి"
               showSpeed
             />
           </div>
           {card.story.map((line, i) => (
             <p key={i} className="text-sm sm:text-base leading-relaxed text-[#17302b]">
-              {line}
+              <BiText text={line} />
             </p>
           ))}
         </div>
@@ -185,7 +207,12 @@ export const ListenStoryCard: React.FC<ListenStoryProps> = ({
                 key={q.id}
                 className="rounded-2xl border border-[#d6e8dc] bg-white p-3.5 space-y-2"
               >
-                <p className="text-sm font-extrabold text-[#17302b]">{q.prompt}</p>
+                <div className="flex items-start justify-between gap-2">
+                  <p className="text-sm font-extrabold text-[#17302b] flex-1">
+                    <BiText text={q.prompt} />
+                  </p>
+                  <BiSpeakButton text={q.prompt} fallbackLang={lang} onToast={onToast} size="sm" />
+                </div>
                 <div className="flex flex-wrap gap-2">
                   {q.options.map((opt, idx) => {
                     const isPicked = picked === idx;
@@ -204,7 +231,7 @@ export const ListenStoryCard: React.FC<ListenStoryProps> = ({
                         }`}
                       >
                         {isPicked ? (isCorrect ? '✓ ' : '✗ ') : ''}
-                        {opt.label}
+                        <BiText text={opt.label} />
                       </button>
                     );
                   })}

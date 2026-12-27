@@ -1,7 +1,11 @@
 import {ArrowLeft, BookOpen, ChevronRight, PencilLine} from 'lucide-react';
 import React, {useEffect, useState} from 'react';
 import {TracingCanvas} from '../components/TracingCanvas';
+import {BiSpeakButton, BiText} from '../components/BiText';
+import {MediumSwitch} from '../components/MediumSwitch';
 import {SpeakButton} from '../components/SpeakButton';
+import {useMedium} from '../hooks/useMedium';
+import {biPlain, biSpeak} from '../lib/bilingual';
 import {
   NumberBondsGame,
   NumberStripGame,
@@ -48,6 +52,8 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
   onBack,
   onToast,
 }) => {
+  const {medium} = useMedium();
+  const isBilingualSubject = lesson.subject === 'maths' || lesson.subject === 'evs';
   const [mode, setMode] = useState<'tb' | 'wb'>(
     initialMode === 'tb' && textbookLesson ? 'tb' : 'wb',
   );
@@ -70,7 +76,8 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
 
   const completeCurrent = () => {
     onMarkStepDone(stepKey);
-    onToast(lesson.lang === 'te-IN' ? 'శభాష్! ⭐ నక్షత్రం గెలిచావు!' : 'Great job! ⭐ Star earned!');
+    const useTe = isBilingualSubject ? medium === 'te' : lesson.lang === 'te-IN';
+    onToast(useTe ? 'శభాష్! ⭐ నక్షత్రం గెలిచావు!' : 'Great job! ⭐ Star earned!');
   };
 
   const goNext = () => {
@@ -90,16 +97,22 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
         return (
           <div className="space-y-4">
             <div className="flex items-start justify-between gap-2">
-              <div>
-                <h3 className="text-lg font-extrabold text-[#17302b]">{b.title}</h3>
-                {b.subtitle && <p className="text-xs font-medium text-[#4f6a5c]">{b.subtitle}</p>}
+              <div className="min-w-0">
+                <h3 className="text-lg font-extrabold text-[#17302b]">
+                  <BiText text={b.title} />
+                </h3>
+                {b.subtitle && (
+                  <p className="text-xs font-medium text-[#4f6a5c] mt-0.5">
+                    <BiText text={b.subtitle} />
+                  </p>
+                )}
               </div>
-              <SpeakButton text={b.title} lang={lesson.lang} size="sm" />
+              <BiSpeakButton text={b.title} fallbackLang={lesson.lang} onToast={onToast} size="sm" />
             </div>
             {b.image && (
               <img
                 src={assetUrl(b.image)}
-                alt={b.title}
+                alt={biPlain(b.title, medium)}
                 className="mx-auto max-h-56 rounded-2xl border border-[#d6e8dc] object-contain"
               />
             )}
@@ -111,7 +124,8 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
                   onClick={() => {
                     playChime('tap');
                     if (c.speak) {
-                      speakText(c.speak, lesson.lang, onToast, {
+                      const sp = biSpeak(c.speak, medium, lesson.lang);
+                      speakText(sp.text, sp.lang, onToast, {
                         sourceId: `unit-card-${lesson.id}-${stepIdx}-${idx}`,
                         toggle: true,
                       });
@@ -120,9 +134,13 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
                   className="rounded-2xl border-2 border-[#d4e8db] bg-[#f6fbf7] p-3 text-center hover:border-[#1b7a45] hover:bg-[#e6f4ea] active:scale-[0.98] transition cursor-pointer"
                 >
                   {c.emoji && <div className="text-2xl mb-1">{c.emoji}</div>}
-                  <p className="text-sm font-extrabold text-[#17302b]">{c.title}</p>
+                  <p className="text-sm font-extrabold text-[#17302b]">
+                    <BiText text={c.title} />
+                  </p>
                   {c.subtitle && (
-                    <p className="text-[11px] font-medium text-[#4a6658] mt-0.5">{c.subtitle}</p>
+                    <p className="text-[11px] font-medium text-[#4a6658] mt-0.5">
+                      <BiText text={c.subtitle} />
+                    </p>
                   )}
                 </button>
               ))}
@@ -132,7 +150,15 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
               onClick={completeCurrent}
               className="w-full rounded-2xl bg-[#1b7a45] py-3 text-sm font-extrabold text-white shadow-[0_4px_0_#11522e] active:translate-y-0.5 cursor-pointer"
             >
-              {isDone ? '✅ పూర్తయింది' : 'అన్నీ చదివాను ⭐'}
+              {isDone
+                ? isBilingualSubject && medium === 'en'
+                  ? '✅ Completed'
+                  : '✅ పూర్తయింది'
+                : isBilingualSubject && medium === 'en'
+                  ? 'I read everything ⭐'
+                  : isBilingualSubject && medium === 'both'
+                    ? 'I read all · అన్నీ చదివాను ⭐'
+                    : 'అన్నీ చదివాను ⭐'}
             </button>
           </div>
         );
@@ -141,17 +167,21 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
         return (
           <div className="space-y-4">
             <div className="flex items-start justify-between gap-2">
-              <div>
-                <h3 className="text-lg font-extrabold text-[#17302b]">{b.title}</h3>
-                <p className="text-xs font-medium text-[#4f6a5c] mt-0.5">{b.instruction}</p>
+              <div className="min-w-0">
+                <h3 className="text-lg font-extrabold text-[#17302b]">
+                  <BiText text={b.title} />
+                </h3>
+                <p className="text-xs font-medium text-[#4f6a5c] mt-0.5">
+                  <BiText text={b.instruction} />
+                </p>
               </div>
-              <SpeakButton text={b.instruction} lang={lesson.lang} size="sm" />
+              <BiSpeakButton text={b.instruction} fallbackLang={lesson.lang} onToast={onToast} size="sm" />
             </div>
             {b.image && (
               <div className="overflow-hidden rounded-2xl border-2 border-[#d4e8db] bg-white p-2">
                 <img
                   src={assetUrl(b.image)}
-                  alt={b.title}
+                  alt={biPlain(b.title, medium)}
                   className="mx-auto max-h-56 w-full object-contain rounded-xl"
                 />
               </div>
@@ -163,7 +193,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
                     key={i}
                     className="rounded-xl border border-[#b9dfc6] bg-[#e6f4ea] px-3 py-1 text-base font-extrabold text-[#1b7a45]"
                   >
-                    {w}
+                    <BiText text={w} inline />
                   </span>
                 ))}
               </div>
@@ -172,7 +202,11 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
               height={210}
               freeDraw
               showRuledLines={false}
-              label="🎨 ఇక్కడ రంగులతో గీయండి / రాయండి:"
+              label={
+                isBilingualSubject && medium === 'en'
+                  ? '🎨 Draw / write with colours here:'
+                  : '🎨 ఇక్కడ రంగులతో గీయండి / రాయండి:'
+              }
               onComplete={completeCurrent}
             />
           </div>
@@ -185,7 +219,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
               <div className="overflow-hidden rounded-2xl border border-[#d6e8dc] bg-white p-2">
                 <img
                   src={assetUrl(b.image)}
-                  alt={b.title}
+                  alt={biPlain(b.title, medium)}
                   loading="lazy"
                   referrerPolicy="no-referrer"
                   className="mx-auto max-h-64 w-full rounded-xl object-contain"
@@ -211,7 +245,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
               <div className="overflow-hidden rounded-2xl border border-[#d6e8dc] bg-white p-2">
                 <img
                   src={assetUrl(b.image)}
-                  alt={b.title}
+                  alt={biPlain(b.title, medium)}
                   loading="lazy"
                   referrerPolicy="no-referrer"
                   className="mx-auto max-h-64 w-full rounded-xl object-contain"
@@ -289,7 +323,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
               <div className="overflow-hidden rounded-2xl border border-[#d6e8dc] bg-white p-2">
                 <img
                   src={assetUrl(b.image)}
-                  alt={b.title}
+                  alt={biPlain(b.title, medium)}
                   loading="lazy"
                   referrerPolicy="no-referrer"
                   className="mx-auto max-h-64 w-full rounded-xl object-contain"
@@ -444,7 +478,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
               <div className="overflow-hidden rounded-2xl border border-[#d6e8dc] bg-white p-2">
                 <img
                   src={assetUrl(b.image)}
-                  alt={b.title}
+                  alt={biPlain(b.title, medium)}
                   loading="lazy"
                   referrerPolicy="no-referrer"
                   className="mx-auto max-h-64 w-full rounded-xl object-contain"
@@ -474,18 +508,27 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[#c6e0cf] bg-white px-3 py-2 text-sm font-bold text-[#1b7a45] hover:bg-[#e6f4ea] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[#c6e0cf] bg-white px-3 py-2 text-sm font-bold text-[#1b7a45] hover:bg-[#e6f4ea] cursor-pointer shrink-0"
         >
           <ArrowLeft className="h-4 w-4" />
-          <span>పాఠాలు</span>
+          <span>{isBilingualSubject && medium === 'en' ? 'Lessons' : 'పాఠాలు'}</span>
         </button>
         <div className="text-right min-w-0">
           <p className="text-[11px] font-extrabold text-[#1b7a45]">
             {lesson.number} · {mode === 'tb' && textbookLesson ? textbookLesson.pages : lesson.pages}
           </p>
-          <h2 className="text-base font-extrabold text-[#17302b] truncate">{lesson.title}</h2>
+          <h2 className="text-base font-extrabold text-[#17302b] truncate">
+            <BiText text={lesson.title} inline />
+          </h2>
         </div>
       </div>
+
+      {/* 3-way Medium Switch for bilingual subjects (Maths & EVS) */}
+      {isBilingualSubject && (
+        <div className="flex justify-end">
+          <MediumSwitch compact />
+        </div>
+      )}
 
       {/* Unified TB / WB Switch inside every lesson */}
       {textbookLesson && (
@@ -568,7 +611,9 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
                   }`}
                 >
                   <span>{done ? '⭐' : s.emoji}</span>
-                  <span>{s.label}</span>
+                  <span>
+                    <BiText text={s.label} inline />
+                  </span>
                 </button>
               );
             })}

@@ -5,9 +5,9 @@ export const enUnit05: UnitLesson = {
   subject: 'english',
   number: 'Unit 5',
   title: 'The Good Samaritan',
-  subtitle: 'Worksheets 5.1–5.10 & Check Point 3 (WB pp. 42–55)',
+  subtitle: 'Worksheets 5.1–5.10 (WB pp. 42–51)',
   month: 'November',
-  pages: 'WB pp. 42–55',
+  pages: 'WB pp. 42–51',
   focusBadge: 'Kindness & Compassion',
   lang: 'en-IN',
   steps: [
@@ -147,6 +147,24 @@ export const enUnit05: UnitLesson = {
       },
     },
     {
+      id: 'w5-4-rhymes',
+      label: 'Worksheet 5.4: Rhyming Words',
+      emoji: '🎵',
+      block: {
+        type: 'match',
+        title: 'Worksheet 5.4: Match the Rhyming Words (WB p. 45)',
+        instruction: 'Pair each word with the word that rhymes with it.',
+        pairs: [
+          {id: 'r1', left: 'owl', right: 'howl'},
+          {id: 'r2', left: 'cow', right: 'bow'},
+          {id: 'r3', left: 'loud', right: 'proud'},
+          {id: 'r4', left: 'doubt', right: 'shout'},
+          {id: 'r5', left: 'down', right: 'gown'},
+          {id: 'r6', left: 'round', right: 'around'},
+        ],
+      },
+    },
+    {
       id: 'w5-5',
       label: 'Worksheet 5.5: Simple Past',
       emoji: '⏪',
@@ -162,6 +180,98 @@ export const enUnit05: UnitLesson = {
           {id: 'v5', left: 'clean', right: 'cleaned'},
           {id: 'v6', left: 'wash', right: 'washed'},
         ],
+      },
+    },
+    {
+      id: 'w5-5-latha',
+      label: 'Worksheet 5.5: Latha & the Bird',
+      emoji: '🐦',
+      block: {
+        type: 'quiz',
+        title: 'Worksheet 5.5 II: Fill in the Blanks — Latha & the Bird (WB p. 46)',
+        instruction:
+          'Word bank: walked, fluttered, noticed, looked, searched, lifted, placed, smiled, chirped. Complete the story with the correct simple past verb.',
+        questions: [
+          {
+            id: 'en5-w5b-1',
+            prompt: '1. One evening, Latha and her father _____ to the park.',
+            options: ['walked', 'chirped', 'lifted'],
+            correctIndex: 0,
+          },
+          {
+            id: 'en5-w5b-2',
+            prompt: '2. She _____ a small bird on the ground.',
+            options: ['placed', 'noticed', 'smiled'],
+            correctIndex: 1,
+          },
+          {
+            id: 'en5-w5b-3',
+            prompt: '3. The small bird _____ its wings.',
+            options: ['fluttered', 'searched', 'walked'],
+            correctIndex: 0,
+          },
+          {
+            id: 'en5-w5b-4',
+            prompt: '4. They _____ a safe place nearby.',
+            options: ['smiled', 'searched', 'chirped'],
+            correctIndex: 1,
+          },
+          {
+            id: 'en5-w5b-5',
+            prompt: '5. Her father _____ the bird safely and _____ it in the low nest.',
+            options: ['lifted, placed', 'placed, walked', 'looked, smiled'],
+            correctIndex: 0,
+          },
+          {
+            id: 'en5-w5b-6',
+            prompt: '6. The bird _____ and _____ much better. Latha _____ happily.',
+            options: ['chirped, looked, smiled', 'walked, lifted, noticed', 'placed, searched, fluttered'],
+            correctIndex: 0,
+          },
+        ],
+      },
+    },
+    {
+      id: 'w5-6',
+      label: 'Worksheet 5.6: Helping & Values',
+      emoji: '🤲',
+      block: {
+        type: 'reading',
+        title: 'Worksheet 5.6: Mounika’s Helping Passage & Copy Sentences (WB p. 47)',
+        passage: {
+          title: 'I Love Helping Others — Mounika',
+          lines: [
+            'Hi, I am Mounika. I help my mother in cooking. I help my father in farming. I help my brother in doing homework. I help my friends when they call.',
+            'I will help my grandfather to take him to the shop. I am always helpful to my neighbours in their needs. Sometimes I help my teacher to clean the blackboard.',
+            'Golden Copy Sentences: (1) We rise by lifting others. (2) Politeness is the flower of humanity. (3) Service to humanity is service to God.',
+          ],
+          questions: [
+            {
+              id: 'en5-w6-1',
+              prompt: '1. How does Mounika help her brother?',
+              options: ['In cooking', 'In doing homework', 'In farming'],
+              correctIndex: 1,
+            },
+            {
+              id: 'en5-w6-2',
+              prompt: '2. Where does Mounika take her grandfather to help him?',
+              options: ['To the shop', 'To the park', 'To the school'],
+              correctIndex: 0,
+            },
+            {
+              id: 'en5-w6-3',
+              prompt: '3. Who does Mounika help to clean the blackboard?',
+              options: ['Her mother', 'Her neighbour', 'Her teacher'],
+              correctIndex: 2,
+            },
+            {
+              id: 'en5-w6-4',
+              prompt: '4. Complete the golden sentence: “We rise by _____ others.”',
+              options: ['lifting', 'ignoring', 'scolding'],
+              correctIndex: 0,
+            },
+          ],
+        },
       },
     },
     {
@@ -223,6 +333,70 @@ export const enUnit05: UnitLesson = {
               prompt: '3. In the story, the word “dull” means:',
               options: ['A) shiny and bright', 'B) hard or sharp', 'C) not bright or colourful', 'D) very smart'],
               correctIndex: 2,
+            },
+          ],
+        },
+      },
+    },
+    {
+      id: 'w5-9',
+      label: 'Worksheet 5.9: The Good Samaritan',
+      emoji: '🩺',
+      block: {
+        type: 'reading',
+        title: 'Worksheet 5.9: Read and Answer (WB p. 50)',
+        passage: {
+          title: 'The Good Samaritan',
+          lines: [
+            'A man was travelling from Jerusalem to Jericho when he was attacked by robbers. They beat him, took his clothes, and left him hurt on the road.',
+            'Soon, a Jewish priest walked by, crossed to the other side, and ignored him. Next, a Levite came, looked away, and passed by without helping.',
+            'Finally, a Samaritan man saw him and felt sorry for him. He cleaned the man’s wounds, put him on his donkey, took him to an inn, and paid the inn-keeper to take care of him until he recovered.',
+          ],
+          questions: [
+            {
+              id: 'en5-w9-1',
+              prompt: '1. What happened to the man on the road from Jerusalem to Jericho?',
+              options: [
+                'A) He got lost in the valley.',
+                'B) He was attacked by robbers.',
+                'C) He fell asleep under a tree.',
+                'D) He met his friends.',
+              ],
+              correctIndex: 1,
+            },
+            {
+              id: 'en5-w9-2',
+              prompt: '2. How many people passed by without helping the hurt man?',
+              options: ['A) none', 'B) one', 'C) three', 'D) two'],
+              correctIndex: 3,
+            },
+            {
+              id: 'en5-w9-3',
+              prompt: '3. Why was it surprising that the Samaritan helped the injured man?',
+              options: [
+                'A) Because the Samaritan was in a hurry.',
+                'B) Because the man did not ask for help.',
+                'C) Because the Samaritan had no donkey.',
+                'D) Because Samaritans and Jewish people were not friends.',
+              ],
+              correctIndex: 3,
+            },
+            {
+              id: 'en5-w9-4',
+              prompt: '4. Where did the Samaritan take the wounded man?',
+              options: ['A) To a palace.', 'B) To an inn.', 'C) To Jerusalem.', 'D) To a forest.'],
+              correctIndex: 1,
+            },
+            {
+              id: 'en5-w9-5',
+              prompt: '5. What is the main message of this story?',
+              options: [
+                'A) Never travel on roads.',
+                'B) We should be kind to everyone, even strangers.',
+                'C) Only help your close friends.',
+                'D) Keep walking when someone is hurt.',
+              ],
+              correctIndex: 1,
             },
           ],
         },
@@ -555,6 +729,62 @@ export const enUnit06: UnitLesson = {
             options: ['watch', 'watches', 'watched', 'watching'],
             correctIndex: 2,
           },
+          {
+            id: 'en-cp3-5',
+            prompt: '5. Unscramble: L V A E Y L (where Malli lived)',
+            options: ['VALLEY', 'VILLAGE', 'YELLOW', 'LOVELY'],
+            correctIndex: 0,
+          },
+          {
+            id: 'en-cp3-6',
+            prompt: '6. Unscramble: B R O E R S B (they attacked the traveller)',
+            options: ['BORDERS', 'ROBBERS', 'BROTHER', 'RIBBONS'],
+            correctIndex: 1,
+          },
+          {
+            id: 'en-cp3-7',
+            prompt: '7. Punctuate: “malli ran back home he hugged his mother”',
+            options: [
+              'Malli ran back home. He hugged his mother.',
+              'malli ran back home. he hugged his mother',
+              'Malli ran back home, he hugged his mother?',
+            ],
+            correctIndex: 0,
+          },
+          {
+            id: 'en-cp3-8',
+            prompt: '8. Odd one out: Mother – Valley – Ice Cream – Space Rocket',
+            options: ['Mother', 'Valley', 'Ice Cream', 'Space Rocket'],
+            correctIndex: 3,
+          },
+          {
+            id: 'en-cp3-9',
+            prompt: '9. Odd one out: Angry – Unhappy – Afraid – Joyful',
+            options: ['Angry', 'Unhappy', 'Afraid', 'Joyful'],
+            correctIndex: 3,
+          },
+          {
+            id: 'en-cp3-10',
+            prompt: '10. Odd one out: Priest – Levite – Samaritan – Tree',
+            options: ['Priest', 'Levite', 'Samaritan', 'Tree'],
+            correctIndex: 3,
+          },
+        ],
+      },
+    },
+    {
+      id: 'cp3-vocab',
+      label: 'Check Point 3: Vocab Match',
+      emoji: '🧩',
+      block: {
+        type: 'match',
+        title: 'Check Point – 3: Vocabulary Match (WB pp. 70–72)',
+        instruction: 'Match each key word from Units 5 and 6 with its meaning.',
+        pairs: [
+          {id: 'cpv1', left: 'Compassion', right: 'Feeling sorry and wanting to help'},
+          {id: 'cpv2', left: 'Tender', right: 'A gentle, kind, and soft voice'},
+          {id: 'cpv3', left: 'Echo', right: 'The sound of your own voice coming back to you'},
+          {id: 'cpv4', left: 'Surely', right: 'Without a doubt / certainly'},
         ],
       },
     },
@@ -680,6 +910,24 @@ export const enUnit07: UnitLesson = {
       },
     },
     {
+      id: 'w7-4-fly',
+      label: 'Worksheet 7.4: Compound “fly” Words',
+      emoji: '🦋',
+      block: {
+        type: 'info-cards',
+        title: 'Worksheet 7.4 I: Compound Words Ending in “fly” (WB p. 76)',
+        subtitle: 'Combine two small words to name these six flying insects:',
+        cards: [
+          {title: 'house + fly', subtitle: 'housefly', emoji: '🪰'},
+          {title: 'dragon + fly', subtitle: 'dragonfly', emoji: '🪳'},
+          {title: 'butter + fly', subtitle: 'butterfly', emoji: '🦋'},
+          {title: 'horse + fly', subtitle: 'horsefly', emoji: '🐝'},
+          {title: 'black + fly', subtitle: 'blackfly', emoji: '🦟'},
+          {title: 'white + fly', subtitle: 'whitefly', emoji: '🪰'},
+        ],
+      },
+    },
+    {
       id: 'w7-5',
       label: 'Worksheet 7.5: Articles (a/an/the)',
       emoji: '🔤',
@@ -756,6 +1004,97 @@ export const enUnit07: UnitLesson = {
       },
     },
     {
+      id: 'w7-8',
+      label: 'Worksheet 7.8: Read & Vocabulary',
+      emoji: '📖',
+      block: {
+        type: 'reading',
+        title: 'Worksheet 7.8: Grasshopper & Ants Reading Passage (WB p. 80)',
+        passage: {
+          title: 'The Lazy Grasshopper and the Ants',
+          lines: [
+            'During the bright summer, a lazy grasshopper sang and danced all day long while the ants and squirrels worked hard to collect food.',
+            'They advised him to prepare for the rainy season, but he laughed and called them foolish.',
+            'When the rains came, he had nothing to eat and felt very hungry. He asked his friends for food, but they did not have enough to share. He realised he should have listened and decided to work hard for the future.',
+          ],
+          questions: [
+            {
+              id: 'en7-w8-1',
+              prompt: '1. A “lazy” person _____ to work.',
+              options: ['does not like', 'loves', 'rushes'],
+              correctIndex: 0,
+            },
+            {
+              id: 'en7-w8-2',
+              prompt: '2. To “prepare” means to get _____.',
+              options: ['sleepy', 'ready', 'angry'],
+              correctIndex: 1,
+            },
+            {
+              id: 'en7-w8-3',
+              prompt: '3. “Realised” means he _____ the truth.',
+              options: ['forgot', 'hid', 'understood'],
+              correctIndex: 2,
+            },
+            {
+              id: 'en7-w8-4',
+              prompt: '4. “Advice” is a _____ suggestion.',
+              options: ['helpful', 'mean', 'noisy'],
+              correctIndex: 0,
+            },
+            {
+              id: 'en7-w8-5',
+              prompt: '5. A “mistake” is something done _____.',
+              options: ['perfectly', 'wrong', 'kindly'],
+              correctIndex: 1,
+            },
+          ],
+        },
+      },
+    },
+    {
+      id: 'w7-8-blanks',
+      label: 'Worksheet 7.8: Fill in the Blanks',
+      emoji: '✍️',
+      block: {
+        type: 'quiz',
+        title: 'Worksheet 7.8: Help-Box Blanks (WB p. 80)',
+        instruction: 'Help box: collecting, hungry, sing, foolish, hard.',
+        questions: [
+          {
+            id: 'en7-w8b-1',
+            prompt: '1. The lazy grasshopper loved to _____ and dance all summer.',
+            options: ['sing', 'hungry', 'hard'],
+            correctIndex: 0,
+          },
+          {
+            id: 'en7-w8b-2',
+            prompt: '2. The ants were busy _____ food for the rainy season.',
+            options: ['foolish', 'collecting', 'sing'],
+            correctIndex: 1,
+          },
+          {
+            id: 'en7-w8b-3',
+            prompt: '3. The grasshopper laughed and called the ants _____.',
+            options: ['hard', 'collecting', 'foolish'],
+            correctIndex: 2,
+          },
+          {
+            id: 'en7-w8b-4',
+            prompt: '4. When the rains arrived, the grasshopper felt very _____.',
+            options: ['hungry', 'sing', 'foolish'],
+            correctIndex: 0,
+          },
+          {
+            id: 'en7-w8b-5',
+            prompt: '5. He decided to work _____ for the future.',
+            options: ['collecting', 'hard', 'hungry'],
+            correctIndex: 1,
+          },
+        ],
+      },
+    },
+    {
       id: 'w7-9',
       label: 'Worksheet 7.9: Hare & Tortoise',
       emoji: '🐢',
@@ -794,6 +1133,65 @@ export const enUnit07: UnitLesson = {
             },
           ],
         },
+      },
+    },
+    {
+      id: 'w7-10',
+      label: 'Worksheet 7.10: Self-Reflections',
+      emoji: '🌟',
+      block: {
+        type: 'quiz',
+        title: 'Worksheet 7.10: Self-Reflections — Hard Work (WB p. 82)',
+        instruction:
+          'My Hard Work Pledge: “I promise to try my best even when things are tough. I know that my effort is like a seed, and if I keep watering it with hard work, it will grow into success!”',
+        questions: [
+          {
+            id: 'en7-w10-1',
+            prompt: '1. When you face a hard math problem, what should you do?',
+            options: [
+              'A) Close the book and give up.',
+              'B) Take a deep breath and try again.',
+              'C) Copy from a friend.',
+            ],
+            correctIndex: 1,
+          },
+          {
+            id: 'en7-w10-2',
+            prompt: '2. When learning a new skill, good learners:',
+            options: [
+              'A) Practice even when tired.',
+              'B) Stop after the first mistake.',
+              'C) Blame others.',
+            ],
+            correctIndex: 0,
+          },
+          {
+            id: 'en7-w10-3',
+            prompt: '3. How should you handle assigned household work?',
+            options: [
+              'A) Hide until someone else does it.',
+              'B) Do it quickly and neatly to help family.',
+              'C) Wait until bedtime.',
+            ],
+            correctIndex: 1,
+          },
+          {
+            id: 'en7-w10-4',
+            prompt: '4. Work Now, Play Later: How do you feel when you finish homework first?',
+            options: [
+              'A) Worried and rushed all evening.',
+              'B) Happy and relaxed, because my work is done and I can just have fun!',
+              'C) Sad that I worked.',
+            ],
+            correctIndex: 1,
+          },
+          {
+            id: 'en7-w10-5',
+            prompt: '5. Why should we work hard now? (A) To be prepared later. (B) To learn and grow.',
+            options: ['A) Only A is correct.', 'B) Only B is correct.', 'C) Both A and B are correct!'],
+            correctIndex: 2,
+          },
+        ],
       },
     },
   ],
@@ -846,6 +1244,82 @@ export const enUnit08: UnitLesson = {
       },
     },
     {
+      id: 'w8-2',
+      label: 'Worksheet 8.2: Sequence & Order',
+      emoji: '🔢',
+      block: {
+        type: 'quiz',
+        title: 'Worksheet 8.2: Sequencing, Odd One Out & Sentences (WB p. 88)',
+        instruction:
+          'Correct Story Order (1–5): (1) The eagle told the King that the dove was its rightful prey. → (2) The eagle asked for a piece of the King’s flesh instead of the dove. → (3) The King ordered his servants to bring a weighing scale. → (4) The King put his own flesh on the scale to match the dove’s weight. → (5) Even after many tries, the dove remained heavier than the King’s flesh.',
+        questions: [
+          {
+            id: 'en8-w2-1',
+            prompt: '1. Odd one out: eagle – dove – king – sparrow',
+            options: ['eagle', 'dove', 'king', 'sparrow'],
+            correctIndex: 2,
+          },
+          {
+            id: 'en8-w2-2',
+            prompt: '2. Odd one out: weight – scales – heavy – dance',
+            options: ['weight', 'scales', 'heavy', 'dance'],
+            correctIndex: 3,
+          },
+          {
+            id: 'en8-w2-3',
+            prompt: '3. Odd one out: flesh – bone – skin – stone',
+            options: ['flesh', 'bone', 'skin', 'stone'],
+            correctIndex: 3,
+          },
+          {
+            id: 'en8-w2-4',
+            prompt: '4. Odd one out: kind – generous – cruel – helpful',
+            options: ['kind', 'generous', 'cruel', 'helpful'],
+            correctIndex: 2,
+          },
+          {
+            id: 'en8-w2-5',
+            prompt: '5. Odd one out: court – palace – throne – forest',
+            options: ['court', 'palace', 'throne', 'forest'],
+            correctIndex: 3,
+          },
+          {
+            id: 'en8-w2-6',
+            prompt: '6. Arrange words: “prey / my / is / dove / That”',
+            options: ['That dove is my prey.', 'My prey that dove is.'],
+            correctIndex: 0,
+          },
+          {
+            id: 'en8-w2-7',
+            prompt: '7. Arrange words: “a weighing scale / ordered / to bring / The king”',
+            options: [
+              'The king ordered to bring a weighing scale.',
+              'Ordered the king a weighing scale to bring.',
+            ],
+            correctIndex: 0,
+          },
+          {
+            id: 'en8-w2-8',
+            prompt: '8. Arrange words: “live / dove / the / Let”',
+            options: ['Let the dove live.', 'The dove live let.'],
+            correctIndex: 0,
+          },
+          {
+            id: 'en8-w2-9',
+            prompt: '9. Arrange words: “without food / will / I / starve”',
+            options: ['I will starve without food.', 'Without food starve I will.'],
+            correctIndex: 0,
+          },
+          {
+            id: 'en8-w2-10',
+            prompt: '10. Arrange words: “his flesh / gave / The king”',
+            options: ['The king gave his flesh.', 'Gave his flesh the king.'],
+            correctIndex: 0,
+          },
+        ],
+      },
+    },
+    {
       id: 'w8-3',
       label: 'Worksheet 8.3: Vocabulary',
       emoji: '🔗',
@@ -859,6 +1333,67 @@ export const enUnit08: UnitLesson = {
           {id: 'v3', left: 'Test', right: 'A way to find out the truth about someone'},
           {id: 'v4', left: 'Satisfied', right: 'Happy and pleased with the result'},
           {id: 'v5', left: 'Praised', right: 'To show high respect or say good things'},
+        ],
+      },
+    },
+    {
+      id: 'w8-4',
+      label: 'Worksheet 8.4: Spelling & Word Chain',
+      emoji: '🔤',
+      block: {
+        type: 'quiz',
+        title: 'Worksheet 8.4: Missing Letters, Odd One Out & Word Chain (WB p. 90)',
+        instruction:
+          'Word Chain: king → generous → scale → eagle → eat → throne. Story spelling words: Kind, eagle, prey, protect, balance, finally, chase, scale, weight, greatness.',
+        questions: [
+          {
+            id: 'en8-w4-1',
+            prompt: '1. Missing letters: p _ o t _ c t (to keep safe)',
+            options: ['protect', 'protest', 'project'],
+            correctIndex: 0,
+          },
+          {
+            id: 'en8-w4-2',
+            prompt: '2. Missing letters: b _ l _ n c e (equal on both sides)',
+            options: ['belence', 'balance', 'bolance'],
+            correctIndex: 1,
+          },
+          {
+            id: 'en8-w4-3',
+            prompt: '3. Missing letters: w _ _ g h t (how heavy something is)',
+            options: ['wieght', 'weight', 'waight'],
+            correctIndex: 1,
+          },
+          {
+            id: 'en8-w4-4',
+            prompt: '4. Missing letters: g r _ _ t n e s s (being noble and good)',
+            options: ['greatness', 'greetness', 'gratness'],
+            correctIndex: 0,
+          },
+          {
+            id: 'en8-w4-5',
+            prompt: '5. Odd one out: Gather – Collect – Pile up – Throw',
+            options: ['Gather', 'Collect', 'Pile up', 'Throw'],
+            correctIndex: 3,
+          },
+          {
+            id: 'en8-w4-6',
+            prompt: '6. Odd one out: Eagle – Dove – King – Sparrow',
+            options: ['Eagle', 'Dove', 'King', 'Sparrow'],
+            correctIndex: 2,
+          },
+          {
+            id: 'en8-w4-7',
+            prompt: '7. Odd one out: Flesh – Bone – Skin – Stone',
+            options: ['Flesh', 'Bone', 'Skin', 'Stone'],
+            correctIndex: 3,
+          },
+          {
+            id: 'en8-w4-8',
+            prompt: '8. Odd one out: Summer – Winter – Rainy – Grasshopper',
+            options: ['Summer', 'Winter', 'Rainy', 'Grasshopper'],
+            correctIndex: 3,
+          },
         ],
       },
     },
@@ -928,6 +1463,223 @@ export const enUnit08: UnitLesson = {
       },
     },
     {
+      id: 'w8-6',
+      label: 'Worksheet 8.6: Thank You Note',
+      emoji: '✉️',
+      block: {
+        type: 'quiz',
+        title: 'Worksheet 8.6: Dove’s Thank You Note & Punctuation (WB p. 92)',
+        instruction:
+          'Completed Note: “Dear King Sibi, Thank you for saving me from the eagle. I was very afraid when I flew into your court. You are a very kind / generous ruler because you kept your promise. From, The Little Dove.”',
+        questions: [
+          {
+            id: 'en8-w6-1',
+            prompt: '1. Note blank: “Thank you for saving me from the _____.”',
+            options: ['eagle', 'sparrow', 'crow'],
+            correctIndex: 0,
+          },
+          {
+            id: 'en8-w6-2',
+            prompt: '2. Note blank: “I was very _____ when I flew into your court.”',
+            options: ['sleepy', 'afraid', 'bored'],
+            correctIndex: 1,
+          },
+          {
+            id: 'en8-w6-3',
+            prompt: '3. Punctuate: “king sibi was a very kind ruler”',
+            options: ['King Sibi was a very kind ruler.', 'king sibi was a very kind ruler?'],
+            correctIndex: 0,
+          },
+          {
+            id: 'en8-w6-4',
+            prompt: '4. Punctuate: “why are you chasing the dove asked sibi”',
+            options: [
+              '“Why are you chasing the dove?” asked Sibi.',
+              'Why are you chasing the dove. asked sibi',
+            ],
+            correctIndex: 0,
+          },
+          {
+            id: 'en8-w6-5',
+            prompt: '5. Punctuate: “the eagle was very hungry”',
+            options: ['The eagle was very hungry.', 'the eagle was very hungry!'],
+            correctIndex: 0,
+          },
+          {
+            id: 'en8-w6-6',
+            prompt: '6. Punctuate: “oh king save me”',
+            options: ['Oh king, save me!', 'oh king save me.'],
+            correctIndex: 0,
+          },
+          {
+            id: 'en8-w6-7',
+            prompt: '7. Punctuate: “dont be afraid i shall take care of you”',
+            options: [
+              'Don’t be afraid, I shall take care of you.',
+              'dont be afraid i shall take care of you?',
+            ],
+            correctIndex: 0,
+          },
+        ],
+      },
+    },
+    {
+      id: 'w8-7',
+      label: 'Worksheet 8.7: Dialogue & Writing',
+      emoji: '📝',
+      block: {
+        type: 'reading',
+        title: 'Worksheet 8.7: Asma Dialogue, River Rescue & Parrot Paragraph (WB p. 93)',
+        passage: {
+          title: 'Guided Writing Models',
+          lines: [
+            'Asma & Teacher Dialogue: “May I come in?” / “Yes, why are you late?” / “While coming to school I saw a blindman who wanted to cross the road.” / “Then, what did you do?” / “I helped him to cross the road.” / “Very good!” / “Thank you, teacher.”',
+            'A Helpful Villager (River Rescue): Boys were playing by the riverside. One boy fell into the water and none of them could swim. A kind villager heard their cries, rescued the drowning boy, and the boys thanked him warmly.',
+            'The Parrot: The parrot is a beautiful and colourful bird. It has a strong curved beak. It loves fresh fruits like chillies and guava. Parrots can imitate the sounds of people talking. They live in warm, green tropical forests.',
+          ],
+          questions: [
+            {
+              id: 'en8-w7-1',
+              prompt: '1. Why was Asma late to school?',
+              options: [
+                'She helped a blindman cross the road.',
+                'She played in the park.',
+                'She forgot her bag.',
+              ],
+              correctIndex: 0,
+            },
+            {
+              id: 'en8-w7-2',
+              prompt: '2. Dialogue word bank: “May I _____?” (come in / late)',
+              options: ['come in', 'late'],
+              correctIndex: 0,
+            },
+            {
+              id: 'en8-w7-3',
+              prompt: '3. Who rescued the drowning boy in the river story?',
+              options: ['Another boy', 'A kind villager', 'A fisherman’s boat'],
+              correctIndex: 1,
+            },
+            {
+              id: 'en8-w7-4',
+              prompt: '4. Parrot paragraph: Parrots eat fresh fruits like chillies and _____.',
+              options: ['guava', 'beak', 'forests'],
+              correctIndex: 0,
+            },
+            {
+              id: 'en8-w7-5',
+              prompt: '5. Parrot paragraph: Parrots can imitate the _____ of people talking.',
+              options: ['sounds', 'bird', 'beak'],
+              correctIndex: 0,
+            },
+          ],
+        },
+      },
+    },
+    {
+      id: 'w8-8',
+      label: 'Worksheet 8.8: Read King Sibi',
+      emoji: '📖',
+      block: {
+        type: 'reading',
+        title: 'Worksheet 8.8: Reading Passage — King Sibi (WB p. 94)',
+        passage: {
+          title: 'King Sibi’s Great Sacrifice',
+          lines: [
+            'King Sibi promised to protect a scared little dove from an eagle. To keep his promise without letting the eagle go hungry, the King cut pieces of his own flesh and placed them on a weighing scale.',
+            'Even after placing much flesh, the dove remained heavier, so the King stepped onto the scale himself. At once, the eagle and the dove revealed they were gods testing King Sibi’s heart and charity.',
+            'Satisfied with his sacrifice, the gods blessed him and restored his body so he was whole and healthy again.',
+          ],
+          questions: [
+            {
+              id: 'en8-w8-1',
+              prompt: '1. What did King Sibi promise the little dove?',
+              options: [
+                'A) To protect it from harm.',
+                'B) To build it a golden cage.',
+                'C) To race it across the palace.',
+              ],
+              correctIndex: 0,
+            },
+            {
+              id: 'en8-w8-2',
+              prompt: '2. Why did King Sibi offer his own flesh?',
+              options: [
+                'A) He wanted to scare the dove.',
+                'B) To keep his promise without letting the eagle go hungry.',
+                'C) He was testing the weighing scale.',
+              ],
+              correctIndex: 1,
+            },
+            {
+              id: 'en8-w8-3',
+              prompt: '3. Who were the eagle and the dove in reality?',
+              options: [
+                'A) Forest hunters.',
+                'B) Gods who were testing the King’s heart.',
+                'C) Neighbouring kings.',
+              ],
+              correctIndex: 1,
+            },
+            {
+              id: 'en8-w8-4',
+              prompt: '4. Does “sacrifice” mean giving up something valuable for a good cause?',
+              options: ['A) Yes', 'B) No'],
+              correctIndex: 0,
+            },
+            {
+              id: 'en8-w8-5',
+              prompt: '5. Does “restored” mean made whole and healthy again?',
+              options: ['A) Yes', 'B) No'],
+              correctIndex: 0,
+            },
+          ],
+        },
+      },
+    },
+    {
+      id: 'w8-8-blanks',
+      label: 'Worksheet 8.8: Fill in the Blanks',
+      emoji: '✍️',
+      block: {
+        type: 'quiz',
+        title: 'Worksheet 8.8: Help-Box Blanks (WB p. 94)',
+        instruction: 'Help box: satisfied, healthy, charity, gods, body.',
+        questions: [
+          {
+            id: 'en8-w8b-1',
+            prompt: '1. King Sibi was famous across the land for his kindness and _____.',
+            options: ['charity', 'body', 'gods'],
+            correctIndex: 0,
+          },
+          {
+            id: 'en8-w8b-2',
+            prompt: '2. The eagle and the dove were actually _____ in disguise.',
+            options: ['healthy', 'gods', 'satisfied'],
+            correctIndex: 1,
+          },
+          {
+            id: 'en8-w8b-3',
+            prompt: '3. The gods restored King Sibi’s _____ completely.',
+            options: ['charity', 'body', 'gods'],
+            correctIndex: 1,
+          },
+          {
+            id: 'en8-w8b-4',
+            prompt: '4. They were _____ with the King’s true heart.',
+            options: ['satisfied', 'charity', 'body'],
+            correctIndex: 0,
+          },
+          {
+            id: 'en8-w8b-5',
+            prompt: '5. With their blessing, the King became whole and _____ again.',
+            options: ['gods', 'healthy', 'charity'],
+            correctIndex: 1,
+          },
+        ],
+      },
+    },
+    {
       id: 'w8-9',
       label: 'Worksheet 8.9: Lion & Mouse',
       emoji: '🦁',
@@ -964,6 +1716,69 @@ export const enUnit08: UnitLesson = {
       },
     },
     {
+      id: 'w8-10',
+      label: 'Worksheet 8.10: Self-Reflections',
+      emoji: '🌟',
+      block: {
+        type: 'quiz',
+        title: 'Worksheet 8.10: Self-Reflections — Kindness & Promises (WB p. 96)',
+        instruction:
+          'Self-Check Habits: (1) Always keep my promises. (2) Stand up for someone being picked on. (3) Care for animals and nature. (4) Be fair to everyone.',
+        questions: [
+          {
+            id: 'en8-w10-1',
+            prompt: '1. You see a new student sitting alone at lunch. What do you do?',
+            options: [
+              'A) Ignore them and play elsewhere.',
+              'B) Go over, say “Hi,” and ask if they want to play.',
+              'C) Laugh at them with friends.',
+            ],
+            correctIndex: 1,
+          },
+          {
+            id: 'en8-w10-2',
+            prompt: '2. Why did King Sibi give up his own flesh for the dove?',
+            options: [
+              'A) Because he knew every life is important and valuable.',
+              'B) Because he did not like being king.',
+              'C) Because he wanted to lose weight.',
+            ],
+            correctIndex: 0,
+          },
+          {
+            id: 'en8-w10-3',
+            prompt: '3. A classmate is carrying a big stack of books. How can you help?',
+            options: [
+              'A) Run past them.',
+              'B) Tell them to walk faster.',
+              'C) Hold the door open or offer to carry half the stack.',
+            ],
+            correctIndex: 2,
+          },
+          {
+            id: 'en8-w10-4',
+            prompt: '4. What should you do when helping someone feels hard?',
+            options: [
+              'A) Walk away immediately.',
+              'B) Try your best and maybe ask a teacher or parent to help you help them.',
+              'C) Pretend you didn’t see them.',
+            ],
+            correctIndex: 1,
+          },
+          {
+            id: 'en8-w10-5',
+            prompt: '5. Which shows being the best helper at home?',
+            options: [
+              'A) Cleaning up your toys without being asked twice.',
+              'B) Leaving clothes on the floor.',
+              'C) Shouting for snacks.',
+            ],
+            correctIndex: 0,
+          },
+        ],
+      },
+    },
+    {
       id: 'cp4',
       label: 'Check Point 4 (Units 7 & 8)',
       emoji: '🏆',
@@ -997,6 +1812,60 @@ export const enUnit08: UnitLesson = {
             id: 'en-cp4-4',
             prompt: '4. The king sat _____ his big throne.',
             options: ['in', 'on', 'behind', 'under'],
+            correctIndex: 1,
+          },
+          {
+            id: 'en-cp4-5',
+            prompt: '5. Why did the grasshopper ask his friends for food?',
+            options: [
+              'A) He wanted to throw a party.',
+              'B) The rains came and he had nothing to eat because he didn’t prepare.',
+              'C) He lost his lunchbox at school.',
+            ],
+            correctIndex: 1,
+          },
+          {
+            id: 'en-cp4-6',
+            prompt: '6. What lesson did the grasshopper learn?',
+            options: [
+              'A) Never sing songs in summer.',
+              'B) That he should have worked hard and saved food for the future instead of just wasting his time.',
+              'C) Rainy seasons are very short.',
+            ],
+            correctIndex: 1,
+          },
+          {
+            id: 'en-cp4-7',
+            prompt: '7. Choose the correct article: “I saw _____ ant carrying a grain.”',
+            options: ['a', 'an', 'the'],
+            correctIndex: 1,
+          },
+          {
+            id: 'en-cp4-8',
+            prompt: '8. Choose the correct article: “_____ rainy season has arrived.”',
+            options: ['A', 'An', 'The'],
+            correctIndex: 2,
+          },
+          {
+            id: 'en-cp4-9',
+            prompt: '9. Choose the correct preposition: “The little dove sat _____ King Sibi’s lap.”',
+            options: ['on', 'under', 'behind'],
+            correctIndex: 0,
+          },
+          {
+            id: 'en-cp4-10',
+            prompt: '10. Choose the correct preposition: “The eagle chased _____ the dove.”',
+            options: ['on', 'under', 'behind'],
+            correctIndex: 2,
+          },
+          {
+            id: 'en-cp4-11',
+            prompt: '11. King Sibi Sequencing: What happened right AFTER the eagle asked for flesh?',
+            options: [
+              'A) The dove flew away.',
+              'B) The King ordered his servants to bring a weighing scale and put his own flesh on it.',
+              'C) The King went to sleep.',
+            ],
             correctIndex: 1,
           },
         ],

@@ -1,8 +1,9 @@
 import {Eye, EyeOff} from 'lucide-react';
 import React, {useMemo, useState} from 'react';
+import {useMedium} from '../../hooks/useMedium';
 import {playChime, speakText} from '../../lib/audio';
 import type {AppLang} from '../../types/curriculum';
-import {SpeakButton} from '../SpeakButton';
+import {BiSpeakButton, BiText} from '../BiText';
 
 export interface ClockPracticeTask {
   id: string;
@@ -134,6 +135,8 @@ export const ClockPracticeGame: React.FC<ClockPracticeGameProps> = ({
   onComplete,
   onToast,
 }) => {
+  const {medium} = useMedium();
+  const useTe = medium === 'te';
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [shakeOpt, setShakeOpt] = useState<string | null>(null);
@@ -161,7 +164,11 @@ export const ClockPracticeGame: React.FC<ClockPracticeGameProps> = ({
     if (opt === answer) {
       setPicked(opt);
       playChime('success');
-      speakText(`${task.hour} hours ${task.minute} minutes ${task.second} seconds`, lang, onToast);
+      if (useTe) {
+        speakText(`${task.hour} గంటల ${task.minute} నిమిషాల ${task.second} సెకన్లు`, 'te-IN', onToast);
+      } else {
+        speakText(`${task.hour} hours ${task.minute} minutes ${task.second} seconds`, 'en-IN', onToast);
+      }
       setTimeout(() => {
         if (idx + 1 >= tasks.length) {
           setFinished(true);
@@ -183,7 +190,7 @@ export const ClockPracticeGame: React.FC<ClockPracticeGameProps> = ({
       <div className="rounded-[22px] bg-white p-6 text-center shadow-[0_3px_14px_rgba(27,122,69,0.12)] space-y-3">
         <div className="text-5xl">🕒</div>
         <h3 className="text-2xl font-extrabold text-[#1b7a45]">
-          {lang === 'te-IN' ? 'శభాష్! అన్ని గడియారాలు సరిగ్గా చదివావు!' : 'Well done! All 8 clocks read correctly!'}
+          {useTe ? 'శభాష్! అన్ని గడియారాలు సరిగ్గా చదివావు!' : `Well done! All ${tasks.length} clocks read correctly!`}
         </h3>
         <button
           type="button"
@@ -194,32 +201,44 @@ export const ClockPracticeGame: React.FC<ClockPracticeGameProps> = ({
           }}
           className="rounded-2xl bg-[#ffc83d] px-5 py-2.5 text-sm font-extrabold text-[#4a3200] shadow-[0_3px_0_#d89d00] cursor-pointer"
         >
-          {lang === 'te-IN' ? 'మళ్ళీ ఆడు' : 'Practice again'}
+          {useTe ? 'మళ్ళీ ఆడు' : 'Practice again'}
         </button>
       </div>
     );
   }
 
+  const promptText =
+    task.prompt ??
+    (medium === 'te'
+      ? 'ఈ గడియారం చూపుతున్న సమయం (గం : ని : సె) ఎంత?'
+      : medium === 'en'
+        ? 'What time (H : M : S) does this clock show?'
+        : 'What time (H : M : S) does this clock show?\n⟪te⟫ఈ గడియారం చూపుతున్న సమయం (గం : ని : సె) ఎంత?');
+
   return (
     <div className="rounded-[22px] bg-white p-4 shadow-[0_3px_14px_rgba(27,122,69,0.12)] space-y-4">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <h3 className="text-lg font-extrabold text-[#1b7a45]">{title}</h3>
-          <p className="text-xs sm:text-sm text-[#355246]">{instruction}</p>
+          <h3 className="text-lg font-extrabold text-[#1b7a45]">
+            <BiText text={title} />
+          </h3>
+          <p className="text-xs sm:text-sm text-[#355246] mt-0.5">
+            <BiText text={instruction} />
+          </p>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => setShowKey((v) => !v)}
-            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-extrabold border transition cursor-pointer ${
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-extrabold border transition cursor-pointer whitespace-nowrap ${
               showKey
                 ? 'bg-[#fff3cd] border-[#f0c36d] text-[#6d4c00]'
                 : 'bg-[#f6fbf7] border-[#cfe0d5] text-[#2b5240] hover:bg-[#e6f4ea]'
             }`}
-            title="Teacher Answer Key"
+            title={useTe ? 'ఉపాధ్యాయుల జవాబుల కీ' : 'Teacher Answer Key'}
           >
             {showKey ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
-            <span>{showKey ? 'Hide Key' : 'Answer Key'}</span>
+            <span>{showKey ? (useTe ? 'దాచు' : 'Hide Key') : useTe ? 'జవాబులు' : 'Answer Key'}</span>
           </button>
           <span className="rounded-full bg-[#e6f4ea] px-3 py-1 text-xs font-extrabold text-[#1b7a45]">
             {idx + 1} / {tasks.length}
@@ -231,25 +250,23 @@ export const ClockPracticeGame: React.FC<ClockPracticeGameProps> = ({
         <AnalogClockSvg hour={task.hour} minute={task.minute} second={task.second} />
         <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-extrabold">
           <span className="inline-flex items-center gap-1 text-[#1b7a45]">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#1b7a45]" /> Hour (గంటలు)
+            <span className="h-2.5 w-2.5 rounded-full bg-[#1b7a45]" />{' '}
+            {medium === 'te' ? 'గంటలు' : medium === 'en' ? 'Hour' : 'Hour (గంటలు)'}
           </span>
           <span className="inline-flex items-center gap-1 text-[#2466a8]">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#2466a8]" /> Minute (నిమిషాలు)
+            <span className="h-2.5 w-2.5 rounded-full bg-[#2466a8]" />{' '}
+            {medium === 'te' ? 'నిమిషాలు' : medium === 'en' ? 'Minute' : 'Minute (నిమిషాలు)'}
           </span>
           <span className="inline-flex items-center gap-1 text-[#dc2626]">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#dc2626]" /> Second (సెకన్లు)
+            <span className="h-2.5 w-2.5 rounded-full bg-[#dc2626]" />{' '}
+            {medium === 'te' ? 'సెకన్లు' : medium === 'en' ? 'Second' : 'Second (సెకన్లు)'}
           </span>
         </div>
         <div className="flex items-center justify-center gap-2 pt-1">
-          <p className="text-sm font-extrabold text-[#17302b]">
-            {task.prompt ?? 'What time (H : M : S) does this clock show?'}
-          </p>
-          <SpeakButton
-            text="What time does this clock show?"
-            lang={lang}
-            onToast={onToast}
-            size="sm"
-          />
+          <div className="text-sm font-extrabold text-[#17302b] text-center">
+            <BiText text={promptText} />
+          </div>
+          <BiSpeakButton text={promptText} fallbackLang={lang} onToast={onToast} size="sm" />
         </div>
       </div>
 
@@ -279,7 +296,15 @@ export const ClockPracticeGame: React.FC<ClockPracticeGameProps> = ({
 
       {showKey && (
         <div className="rounded-xl border border-[#f0c36d] bg-[#fff8e1] px-3 py-2 text-xs font-bold text-[#6d4c00]">
-          💡 Key: Hour hand at <strong>{task.hour}</strong>, minute hand at <strong>{task.minute}</strong> ({Math.round(task.minute / 5) || 12} mark), second hand at <strong>{task.second}</strong> → <strong>{answer}</strong>
+          {useTe ? (
+            <>
+              💡 కీ: గంటల ముల్లు <strong>{task.hour}</strong>, నిమిషాల ముల్లు <strong>{task.minute}</strong> ({Math.round(task.minute / 5) || 12} వద్ద), సెకన్ల ముల్లు <strong>{task.second}</strong> → <strong>{answer}</strong>
+            </>
+          ) : (
+            <>
+              💡 Key: Hour hand at <strong>{task.hour}</strong>, minute hand at <strong>{task.minute}</strong> ({Math.round(task.minute / 5) || 12} mark), second hand at <strong>{task.second}</strong> → <strong>{answer}</strong>
+            </>
+          )}
         </div>
       )}
     </div>

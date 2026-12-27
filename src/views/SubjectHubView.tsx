@@ -1,5 +1,7 @@
 import {BookOpen, FileUp, PencilLine} from 'lucide-react';
 import React, {useState} from 'react';
+import {BiText} from '../components/BiText';
+import {MediumSwitch} from '../components/MediumSwitch';
 import {getTextbookLesson, getTextbookStepCount} from '../data/textbookIndex';
 import type {SelfCheckLevel, SubjectId, UnitLesson} from '../types/curriculum';
 
@@ -146,6 +148,13 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
           </div>
         </div>
       </section>
+
+      {/* 3-way Medium Switch for bilingual subjects (Maths & EVS) */}
+      {(subject === 'maths' || subject === 'evs') && (
+        <div className="space-y-1">
+          <MediumSwitch />
+        </div>
+      )}
 
       {/* Textbook / Workbook Mode Switcher */}
       <div
@@ -368,10 +377,10 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
                     <span className="text-[#5a7568] whitespace-nowrap">{lesson.month}</span>
                   </div>
                   <h3 className="mt-1.5 text-lg font-extrabold text-[#17302b] leading-snug group-hover:text-[#1b7a45]">
-                    {lesson.title}
+                    <BiText text={lesson.title} inline />
                   </h3>
                   <p className="mt-0.5 text-xs text-[#4f6a5c] line-clamp-2">
-                    {hubMode === 'tb' && tbLesson ? tbLesson.subtitle : lesson.subtitle}
+                    <BiText text={hubMode === 'tb' && tbLesson ? tbLesson.subtitle : lesson.subtitle} inline />
                   </p>
                 </div>
 
