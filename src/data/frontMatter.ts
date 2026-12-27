@@ -342,8 +342,8 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
     title: 'Grade 3 EVS (Sem 2) Overview & Transport Mind Map (pp. 258–261)',
     image: '/images/class3/front/mindmap-evs.webp',
     gallery: [
-      {image: '/images/class3/front/evs-poster-transport.webp', caption: 'Transport Evolution & Overview (TB p. 260)'},
-      {image: '/images/class3/front/evs-poster-games.webp', caption: 'Games & Sports Overview (TB p. 261)'},
+      {image: '/images/class3/front/evs-poster-transport.webp', caption: 'Transport Collage (TB p. 261)'},
+      {image: '/images/class3/front/evs-poster-games.webp', caption: 'Healthy Child Through Games (TB p. 260)'},
       {image: '/images/class3/posters/evs-healthy-games.webp', caption: 'Healthy Child Through Games (WB p. 191)'},
     ],
     groupedBullets: [

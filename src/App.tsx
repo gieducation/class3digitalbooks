@@ -49,7 +49,7 @@ function getLocalDateKey(offsetDays = 0): string {
 type TabId = 'home' | 'telugu' | 'english' | 'maths' | 'evs' | 'desageethalu' | 'profile';
 type OverlayView =
   | {kind: 'none'}
-  | {kind: 'front-matter'; sectionId: string}
+  | {kind: 'front-matter'; sectionId: string; subject?: SubjectId}
   | {kind: 'misconceptions'; filter: SubjectId | 'all'}
   | {kind: 'lesson'; lesson: UnitLesson; mode: 'tb' | 'wb'};
 
@@ -332,6 +332,7 @@ export default function App() {
       return (
         <FrontMatterView
           initialSectionId={overlay.sectionId}
+          subject={overlay.subject}
           onBack={() => setOverlay({kind: 'none'})}
           onOpenLessonById={openLessonById}
         />
@@ -373,7 +374,7 @@ export default function App() {
           completedMap={completedMap}
           levels={levels}
           onSelectLesson={openLesson}
-          onOpenFrontMatter={(sectionId) => setOverlay({kind: 'front-matter', sectionId})}
+          onOpenFrontMatter={(sectionId) => setOverlay({kind: 'front-matter', sectionId, subject: 'telugu'})}
           onOpenMisconceptions={(filter) => setOverlay({kind: 'misconceptions', filter})}
         />
       );
@@ -388,7 +389,7 @@ export default function App() {
           completedMap={completedMap}
           levels={levels}
           onSelectLesson={openLesson}
-          onOpenFrontMatter={(sectionId) => setOverlay({kind: 'front-matter', sectionId})}
+          onOpenFrontMatter={(sectionId) => setOverlay({kind: 'front-matter', sectionId, subject: 'english'})}
           onOpenMisconceptions={(filter) => setOverlay({kind: 'misconceptions', filter})}
         />
       );
@@ -403,7 +404,7 @@ export default function App() {
           completedMap={completedMap}
           levels={levels}
           onSelectLesson={openLesson}
-          onOpenFrontMatter={(sectionId) => setOverlay({kind: 'front-matter', sectionId})}
+          onOpenFrontMatter={(sectionId) => setOverlay({kind: 'front-matter', sectionId, subject: 'maths'})}
           onOpenMisconceptions={(filter) => setOverlay({kind: 'misconceptions', filter})}
         />
       );
@@ -418,7 +419,7 @@ export default function App() {
           completedMap={completedMap}
           levels={levels}
           onSelectLesson={openLesson}
-          onOpenFrontMatter={(sectionId) => setOverlay({kind: 'front-matter', sectionId})}
+          onOpenFrontMatter={(sectionId) => setOverlay({kind: 'front-matter', sectionId, subject: 'evs'})}
           onOpenMisconceptions={(filter) => setOverlay({kind: 'misconceptions', filter})}
         />
       );
