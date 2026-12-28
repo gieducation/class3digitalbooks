@@ -573,7 +573,7 @@ function startSpeechSynthesis(
 const TTS_API_URL = (import.meta as ImportMeta & {env?: Record<string, string | undefined>})
   .env?.VITE_TTS_API_URL?.trim();
 
-async function startCloudTts(
+async async function startCloudTts(
   clean: string,
   lang: 'te-IN' | 'en-IN',
   sourceId: string | null,
