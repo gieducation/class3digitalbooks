@@ -5,7 +5,7 @@ import {useSpeechState} from '../hooks/useSpeechState';
 import {isSpeechActiveFor, speakText} from '../lib/audio';
 import {hasBi, splitBi} from '../lib/bilingual';
 import type {AppLang} from '../types/curriculum';
-import {SpeakButton} from './SpeakButton';
+import {SpeakButton, SpeechSpeedButton} from './SpeakButton';
 
 interface BiTextProps {
   text?: string;
@@ -105,7 +105,7 @@ export const BiSpeakButton: React.FC<BiSpeakButtonProps> = ({
   fallbackLang = 'en-IN',
   onToast,
   size = 'sm',
-  showSpeed = false,
+  showSpeed = true,
   labelEn,
   labelTe,
 }) => {
@@ -154,6 +154,7 @@ export const BiSpeakButton: React.FC<BiSpeakButtonProps> = ({
 
   return (
     <div className="inline-flex items-center gap-1 shrink-0">
+      {showSpeed && <SpeechSpeedButton size={size} />}
       {en && <MiniLangSpeak tag="EN" text={en} lang="en-IN" onToast={onToast} />}
       {te && <MiniLangSpeak tag="TE" text={te} lang="te-IN" onToast={onToast} />}
     </div>
