@@ -148,12 +148,6 @@ export function setSpeechRate(rate: SpeechRate): void {
     return;
   }
 
-  if (snapshot.status === 'playing' && TTS_API_URL && chunks.length === 0 && currentText) {
-    // Re-request a cloud utterance if its audio is still being fetched.
-    void startCloudTts(currentText, currentLang, currentSourceId, activeFallback);
-    return;
-  }
-
   if (snapshot.status === 'playing' && chunks.length > 0) {
     // Smoothly restart the current sentence chunk at the new speed without losing place.
     sessionId += 1;
@@ -476,12 +470,7 @@ export function resumeSpeech(): void {
     return;
   }
 
-  if (chunks.length === 0) {
-    if (TTS_API_URL && currentText) {
-      void startCloudTts(currentText, currentLang, currentSourceId, activeFallback);
-    }
-    return;
-  }
+  if (chunks.length === 0) return;
   sessionId += 1;
   const activeSession = sessionId;
   speakChunkAt(currentChunk, activeSession);
@@ -575,72 +564,6 @@ function startSpeechSynthesis(
   currentChunk = 0;
 
   speakChunkAt(0, activeSession);
-}
-
-/**
- * Optional secure TTS proxy. The browser never receives a Google API key.
- * Configure VITE_TTS_API_URL to point at a server that accepts
- * { text, language, speakingRate } and returns audio/mpeg bytes.
- */
-const TTS_API_URL = (import.meta as ImportMeta & {env?: Record<string, string | undefined>})
-  .env?.VITE_TTS_API_URL?.trim();
-
-async function startCloudTts(
-  clean: string,
-  lang: 'te-IN' | 'en-IN',
-  sourceId: string | null,
-  onFallback?: (message: string) => void
-): Promise<void> {
-  if (!TTS_API_URL) {
-    startSpeechSynthesis(clean, lang, sourceId, onFallback);
-    return;
-  }
-
-  // Invalidate any previous playback while the natural voice is being fetched.
-  sessionId += 1;
-  const requestSession = sessionId;
-  clearPauseTimer();
-  disposeActiveAudio();
-  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    try { window.speechSynthesis.cancel(); } catch {}
-  }
-  currentText = clean;
-  currentLang = lang;
-  currentSourceId = sourceId;
-  activeFallback = onFallback;
-  chunks = [];
-  currentChunk = 0;
-  setSnapshot({
-    status: 'playing',
-    sourceId,
-    text: clean,
-    lang,
-    chunkIndex: 0,
-    chunkCount: 1,
-    rate: currentRate,
-  });
-
-  try {
-    const response = await fetch(TTS_API_URL, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json', Accept: 'audio/mpeg'},
-      body: JSON.stringify({
-        text: clean,
-        language: lang,
-        speakingRate: currentRate,
-      }),
-    });
-    if (!response.ok) throw new Error(`TTS request failed (${response.status})`);
-    const audioBlob = await response.blob();
-    if (!audioBlob.size) throw new Error('TTS returned empty audio');
-    if (requestSession !== sessionId) return;
-    const objectUrl = URL.createObjectURL(audioBlob);
-    startAudioFile(objectUrl, clean, lang, sourceId, onFallback, objectUrl);
-  } catch {
-    if (requestSession !== sessionId) return;
-    // Keep the lesson usable if the network or TTS service is unavailable.
-    startSpeechSynthesis(clean, lang, sourceId, onFallback);
-  }
 }
 
 function startAudioFile(
@@ -764,7 +687,7 @@ export function speakText(
   }
 
   disposeActiveAudio();
-  void startCloudTts(clean, lang, sourceId, onFallback);
+  startSpeechSynthesis(clean, lang, sourceId, onFallback);
 }
 
 export function splitTeluguGraphemes(word: string): string[] {
