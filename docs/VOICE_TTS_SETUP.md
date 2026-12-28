@@ -1,52 +1,34 @@
-# Natural voice setup (GI Class 3 Digital Books)
+# Voice setup (GI Class 3 Digital Books)
 
-The web app now supports an optional secure Text-to-Speech (TTS) endpoint. The browser must **not** contain a Google Cloud service-account key or an unrestricted API key.
+The app uses the device's built-in speech engine for all generated reading voice. The Home screen, lessons, stories, and activities share the same speech engine in `src/lib/audio.ts`.
 
-## Frontend configuration
+No Google Cloud TTS project, external TTS server, API key, or network voice service is required.
 
-Set this build-time variable in the deployment environment:
+## Choose a child-friendly voice on the device
 
-```env
-VITE_TTS_API_URL=https://YOUR-SECURE-TTS-SERVICE/tts
-```
+Voice quality depends on the speech engine and language voices installed on the phone or tablet.
 
-If the variable is not set, the app keeps using the device's built-in speech engine.
+On Android:
+1. Open **Settings**.
+2. Search for **Text-to-speech output** (the menu may be under Accessibility or General management).
+3. Select the preferred speech engine.
+4. Open its settings and install/select Telugu and English voices when available.
+5. Use the device's voice preview to choose a clear, natural-sounding voice.
 
-## Endpoint contract
+For this app:
+- Telugu reading uses the `te-IN` locale.
+- Indian English reading uses the `en-IN` locale.
+- The app selects the best matching voice exposed by the device for the requested language.
+- If a Telugu voice is not installed, the app shows a prompt to install the Telugu voice data.
 
-The app sends:
+## In-app playback
 
-```http
-POST /tts
-Content-Type: application/json
-Accept: audio/mpeg
-```
+- Tap the speaker button to play.
+- Tap again to pause; tap again to resume.
+- The speed button cycles through **0.5× → 1× → 1.5×**.
+- The selected speed is saved on the device and shared across reading screens.
+- Recorded songs and pledges continue to use their original audio files.
 
-```json
-{
-  "text": "Text to read aloud",
-  "language": "te-IN",
-  "speakingRate": 1
-}
-```
+## Important
 
-The endpoint must return MP3 bytes with an audio content type (for example, `audio/mpeg`). It should:
-- Authenticate to Google Cloud Text-to-Speech using server-side Application Default Credentials.
-- Accept only `te-IN` and `en-IN`; reject other language codes.
-- Limit text length and request rate, and allow CORS only from the deployed app origin.
-- Never return credentials or log children's personal data.
-- Validate `speakingRate` against the app's supported values (0.5, 1, 1.5).
-
-## Suggested child-friendly voice defaults
-
-Use Google Cloud Chirp 3: HD voices:
-- Telugu female: `te-IN-Chirp3-HD-Aoede` (also test Achernar / Autonoe before choosing a final voice).
-- Indian English female: `en-IN-Chirp3-HD-Sulafat` (also test Vindemiatrix / Zephyr).
-
-For synthesis, return MP3 and pass the requested speaking rate in the Cloud TTS audio configuration. Voice selection is server-side; do not accept arbitrary voice names from the browser.
-
-## Important deployment note
-
-This repository is a Vite static site deployed on GitHub Pages. GitHub Pages cannot run the secure TTS server. Deploy the endpoint separately (for example, on Google Cloud Run), store Google credentials in the server's service identity, then set `VITE_TTS_API_URL` in the Pages build workflow and rebuild the site.
-
-Until the endpoint is deployed and that variable is configured, playback intentionally falls back to the existing device voice. The UI and the 0.5× / 1× / 1.5× speed control remain unchanged.
+The same app speech engine is used across reading features, but the actual voice options are supplied by the device. Different phones, Android versions, and installed speech engines may sound different. For the most consistent result, use the same device and selected speech engine when testing the Home screen and lesson/story reading.
