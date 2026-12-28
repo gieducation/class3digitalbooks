@@ -86,19 +86,20 @@ let pauseKeepAliveTimer: number | null = null;
 let listenersAttached = false;
 
 function disposeActiveAudio(): void {
-  if (!activeAudio) return;
   const el = activeAudio;
   activeAudio = null;
   activeAudioSrc = null;
   const objectUrl = activeAudioObjectUrl;
   activeAudioObjectUrl = null;
   try {
-    el.onended = null;
-    el.onerror = null;
-    el.pause();
-    el.currentTime = 0;
-    el.removeAttribute('src');
-    el.load();
+    if (el) {
+      el.onended = null;
+      el.onerror = null;
+      el.pause();
+      el.currentTime = 0;
+      el.removeAttribute('src');
+      el.load();
+    }
   } catch {
     // Ignore media teardown quirks
   } finally {
@@ -144,6 +145,12 @@ export function setSpeechRate(rate: SpeechRate): void {
       ...snapshot,
       rate: currentRate,
     });
+    return;
+  }
+
+  if (snapshot.status === 'playing' && TTS_API_URL && chunks.length === 0 && currentText) {
+    // Re-request a cloud utterance if its audio is still being fetched.
+    void startCloudTts(currentText, currentLang, currentSourceId, activeFallback);
     return;
   }
 
@@ -469,7 +476,12 @@ export function resumeSpeech(): void {
     return;
   }
 
-  if (chunks.length === 0) return;
+  if (chunks.length === 0) {
+    if (TTS_API_URL && currentText) {
+      void startCloudTts(currentText, currentLang, currentSourceId, activeFallback);
+    }
+    return;
+  }
   sessionId += 1;
   const activeSession = sessionId;
   speakChunkAt(currentChunk, activeSession);
