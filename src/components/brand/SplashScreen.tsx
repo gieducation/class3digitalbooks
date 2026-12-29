@@ -72,7 +72,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({onDismiss}) => {
             </div>
 
             <p className="mt-1 text-sm font-semibold text-[#2d5a43] sm:text-base">
-              4th Class · Learn • Play • Grow
+              3rd Class · Learn • Play • Grow
             </p>
             <p className="mt-1 text-base font-bold text-[#17302b] sm:text-lg">{BRAND.tagline}</p>
 

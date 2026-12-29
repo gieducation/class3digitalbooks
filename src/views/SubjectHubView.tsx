@@ -4,7 +4,7 @@ import {BiText} from '../components/BiText';
 import {MediumSwitch} from '../components/MediumSwitch';
 import {getTextbookLesson, getTextbookStepCount} from '../data/textbookIndex';
 import {bi} from '../lib/bilingual';
-import type {SelfCheckLevel, SubjectId, UnitLesson} from '../types/curriculum';
+import type {SelfCheckLevel, SemesterId, SubjectId, UnitLesson} from '../types/curriculum';
 
 interface SubjectHubViewProps {
   subject: SubjectId;
@@ -83,15 +83,21 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
   onOpenFrontMatter,
   onOpenMisconceptions,
 }) => {
+  const [semester, setSemester] = useState<SemesterId>('sem2');
   const [hubMode, setHubMode] = useState<'tb' | 'wb'>('tb');
   const [showMoreTe, setShowMoreTe] = useState(false);
   const m = META[subject];
-  const tbReadyCount = lessons.filter((l) => !!getTextbookLesson(l.id)).length;
-  const totalTbSteps = lessons.reduce((acc, l) => {
+
+  const sem1Lessons = lessons.filter((l) => (l.semester ?? 'sem2') === 'sem1');
+  const sem2Lessons = lessons.filter((l) => (l.semester ?? 'sem2') === 'sem2');
+  const visibleLessons = semester === 'sem1' ? sem1Lessons : sem2Lessons;
+
+  const tbReadyCount = visibleLessons.filter((l) => !!getTextbookLesson(l.id)).length;
+  const totalTbSteps = visibleLessons.reduce((acc, l) => {
     const tb = getTextbookLesson(l.id);
     return acc + (tb ? getTextbookStepCount(l.id) : 0);
   }, 0);
-  const doneTbSteps = lessons.reduce((acc, l) => {
+  const doneTbSteps = visibleLessons.reduce((acc, l) => {
     const tb = getTextbookLesson(l.id);
     if (!tb) return acc;
     return (
@@ -101,8 +107,8 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
   }, 0);
   const tbPct = totalTbSteps > 0 ? Math.round((doneTbSteps / totalTbSteps) * 100) : 0;
 
-  const totalSteps = lessons.reduce((acc, l) => acc + l.steps.length, 0);
-  const doneSteps = lessons.reduce(
+  const totalSteps = visibleLessons.reduce((acc, l) => acc + l.steps.length, 0);
+  const doneSteps = visibleLessons.reduce(
     (acc, l) => acc + l.steps.filter((s) => completedMap[`${l.id}:${s.id}`]).length,
     0,
   );
@@ -119,7 +125,11 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
           <div className="min-w-0 flex-1">
             <h2 className="text-xl font-extrabold leading-tight">{m.title}</h2>
             <p className="text-xs font-medium text-white/90 mt-0.5">
-              {lessons.length > 0 ? `${lessons.length} పాఠాలు · TB & WB సమీకృతం` : m.subtitle}
+              {visibleLessons.length > 0
+                ? `${visibleLessons.length} పాఠాలు · TB & WB సమీకృతం`
+                : semester === 'sem1'
+                  ? 'సెమిస్టర్ – 1 పాఠాలు త్వరలో అందుబాటులోకి వస్తాయి'
+                  : m.subtitle}
             </p>
             <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div className="flex items-center gap-2">
@@ -150,6 +160,44 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
           </div>
         </div>
       </section>
+
+      {/* Semester 1 / Semester 2 Switcher */}
+      <div
+        role="tablist"
+        aria-label="సెమిస్టర్ ఎంపిక"
+        className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[#d6e4dc] bg-white p-1.5 shadow-sm"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={semester === 'sem1'}
+          onClick={() => setSemester('sem1')}
+          className={`flex min-h-[44px] min-w-0 items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-center text-xs sm:text-sm font-extrabold leading-tight transition cursor-pointer ${
+            semester === 'sem1'
+              ? 'bg-[#1b7a45] text-white shadow-sm'
+              : 'text-[#355447] hover:bg-[#eef8f1]'
+          }`}
+        >
+          <span>
+            సెమిస్టర్ – 1 ({sem1Lessons.length > 0 ? sem1Lessons.length : 'త్వరలో'})
+          </span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={semester === 'sem2'}
+          onClick={() => setSemester('sem2')}
+          className={`flex min-h-[44px] min-w-0 items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-center text-xs sm:text-sm font-extrabold leading-tight transition cursor-pointer ${
+            semester === 'sem2'
+              ? 'bg-[#1b7a45] text-white shadow-sm'
+              : 'text-[#355447] hover:bg-[#eef8f1]'
+          }`}
+        >
+          <span>
+            సెమిస్టర్ – 2 ({sem2Lessons.length > 0 ? sem2Lessons.length : 'ప్రస్తుతం'})
+          </span>
+        </button>
+      </div>
 
       {/* 3-way Medium Switch for bilingual subjects (Maths & EVS) */}
       {(subject === 'maths' || subject === 'evs') && (
@@ -190,7 +238,9 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
           }`}
         >
           <PencilLine className="h-4 w-4 shrink-0" />
-          <span className="min-w-0">వర్క్‌బుక్ (WB{lessons.length > 0 ? ` · ${lessons.length}` : ''})</span>
+          <span className="min-w-0">
+            వర్క్‌బుక్ (WB{visibleLessons.length > 0 ? ` · ${visibleLessons.length}` : ''})
+          </span>
         </button>
       </div>
 
@@ -382,29 +432,37 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
         </span>
       </button>
 
-      {/* Ready state when PDF batches have not been uploaded yet */}
-      {lessons.length === 0 ? (
+      {/* Ready state when the selected semester has no lessons yet */}
+      {visibleLessons.length === 0 ? (
         <section className="rounded-[24px] border-2 border-dashed border-[#b9d9c6] bg-white p-6 text-center space-y-3 shadow-sm">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef8f1] text-[#1b7a45]">
             <FileUp className="h-7 w-7" />
           </div>
           <div className="space-y-1">
             <h3 className="text-base font-extrabold text-[#17302b]">
-              {hubMode === 'tb' ? 'పాఠ్యపుస్తకం (TB)' : 'వర్క్‌బుక్ (WB)'} స్లాట్ సిద్ధంగా ఉంది
+              {semester === 'sem1'
+                ? 'సెమిస్టర్ – 1 పాఠాలు త్వరలో వస్తాయి'
+                : `${hubMode === 'tb' ? 'పాఠ్యపుస్తకం (TB)' : 'వర్క్‌బుక్ (WB)'} స్లాట్ సిద్ధంగా ఉంది`}
             </h3>
             <p className="text-xs font-semibold text-[#4a6658] leading-relaxed max-w-md mx-auto">
-              ముందుగా ఈ పుస్తకం యొక్క విషయసూచిక (Index) పేజీలను పంపండి. ఆ తర్వాత ప్రతి పాఠాన్ని{' '}
-              <strong>{m.pageCountLabel}</strong> చొప్పున (గరిష్టంగా 30–35 పేజీలు / 15 MB) అప్‌లోడ్ చేయండి.
+              {semester === 'sem1'
+                ? 'ప్రస్తుతం సెమిస్టర్ – 2 పాఠ్యపుస్తకం మరియు వర్క్‌బుక్ పూర్తిగా అందుబాటులో ఉన్నాయి. పైన ఉన్న “సెమిస్టర్ – 2” ట్యాబ్‌ను నొక్కి చదువుకోండి.'
+                : 'ఈ విభాగం కోసం పాఠాలు త్వరలో జోడించబడతాయి.'}
             </p>
           </div>
-          <div className="rounded-2xl bg-[#f6fbf7] border border-[#d8ece0] px-4 py-3 text-left text-[11px] font-bold text-[#2b5240] space-y-1 max-w-md mx-auto">
-            <p>📘 Source PDF: {m.sourceBook}</p>
-            <p>🏷️ Naming tip: {m.batchHint}</p>
-          </div>
+          {semester === 'sem1' && (
+            <button
+              type="button"
+              onClick={() => setSemester('sem2')}
+              className="inline-flex items-center justify-center rounded-xl bg-[#1b7a45] px-4 py-2 text-xs font-extrabold text-white shadow-sm hover:bg-[#156337] transition cursor-pointer"
+            >
+              సెమిస్టర్ – 2 పాఠాలు తెరవండి →
+            </button>
+          )}
         </section>
       ) : (
         <section className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {lessons.map((lesson) => {
+          {visibleLessons.map((lesson) => {
             const tbLesson = getTextbookLesson(lesson.id);
             const tbTotal = tbLesson ? getTextbookStepCount(lesson.id) : 0;
             const tbDone = tbLesson

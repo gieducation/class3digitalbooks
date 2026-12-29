@@ -41,6 +41,87 @@ export interface SpeakOptions {
 }
 
 const RATE_STORAGE_KEY = 'dmb_speech_rate_v1';
+const VOICE_PREFS_STORAGE_KEY = 'dmb_voice_prefs_v1';
+
+export type VoicePrefLang = 'te' | 'en';
+interface VoicePrefs {
+  te?: string;
+  en?: string;
+}
+
+const TTS_RATE_MAP: Record<SpeechRate, number> = {
+  0.5: 0.55,
+  1: 0.8,
+  1.5: 1.1,
+};
+
+export function getTtsRateFor(rate: SpeechRate): number {
+  return TTS_RATE_MAP[rate] ?? TTS_RATE_MAP[1];
+}
+
+function loadVoicePrefs(): VoicePrefs {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = window.localStorage.getItem(VOICE_PREFS_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as unknown;
+    if (parsed && typeof parsed === 'object') {
+      const obj = parsed as Record<string, unknown>;
+      return {
+        te: typeof obj.te === 'string' && obj.te ? obj.te : undefined,
+        en: typeof obj.en === 'string' && obj.en ? obj.en : undefined,
+      };
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return {};
+}
+
+function saveVoicePrefs(prefs: VoicePrefs): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(VOICE_PREFS_STORAGE_KEY, JSON.stringify(prefs));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function langKey(lang: 'te-IN' | 'en-IN'): VoicePrefLang {
+  return lang.startsWith('te') ? 'te' : 'en';
+}
+
+export function getPreferredVoiceURI(lang: 'te-IN' | 'en-IN'): string {
+  const prefs = loadVoicePrefs();
+  return prefs[langKey(lang)] ?? '';
+}
+
+export function setPreferredVoiceURI(lang: 'te-IN' | 'en-IN', uri: string): void {
+  const prefs = loadVoicePrefs();
+  const key = langKey(lang);
+  if (uri.trim()) {
+    prefs[key] = uri.trim();
+  } else {
+    delete prefs[key];
+  }
+  saveVoicePrefs(prefs);
+}
+
+function applyAudioPlaybackRate(el: HTMLAudioElement, rate: SpeechRate): void {
+  const media = el as HTMLAudioElement & {
+    preservesPitch?: boolean;
+    mozPreservesPitch?: boolean;
+    webkitPreservesPitch?: boolean;
+  };
+  try {
+    media.preservesPitch = true;
+    media.mozPreservesPitch = true;
+    media.webkitPreservesPitch = true;
+    media.playbackRate = rate;
+  } catch {
+    // Ignore browser quirks
+  }
+}
 
 function loadSavedRate(): SpeechRate {
   if (typeof window === 'undefined') return 1;
@@ -136,11 +217,7 @@ export function setSpeechRate(rate: SpeechRate): void {
   }
 
   if (activeAudio) {
-    try {
-      activeAudio.playbackRate = currentRate;
-    } catch {
-      // Ignore
-    }
+    applyAudioPlaybackRate(activeAudio, currentRate);
     setSnapshot({
       ...snapshot,
       rate: currentRate,
@@ -204,14 +281,74 @@ function clearPauseTimer(): void {
   }
 }
 
+function scoreVoice(voice: SpeechSynthesisVoice, lang: 'te-IN' | 'en-IN'): number {
+  const vLang = (voice.lang || '').toLowerCase().replace(/_/g, '-');
+  const vName = (voice.name || '').toLowerCase();
+  const isTe = lang.startsWith('te');
+  let score = 0;
+
+  if (isTe) {
+    if (vLang === 'te-in') {
+      score += 100;
+    } else if (vLang.startsWith('te')) {
+      score += 40;
+    } else {
+      return -1;
+    }
+  } else {
+    if (vLang === 'en-in') {
+      score += 100;
+    } else if (vLang === 'en-gb' || vLang === 'en-us') {
+      score += 45;
+    } else if (vLang.startsWith('en')) {
+      score += 40;
+    } else {
+      return -1;
+    }
+  }
+
+  if (vName.includes('google')) score += 30;
+  if (/(natural|neural|enhanced)/i.test(vName)) score += 20;
+
+  return score;
+}
+
+export function getAvailableVoices(lang: 'te-IN' | 'en-IN'): SpeechSynthesisVoice[] {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
+  const voices = window.speechSynthesis.getVoices();
+  return voices
+    .map((voice) => ({voice, score: scoreVoice(voice, lang)}))
+    .filter((entry) => entry.score >= 0)
+    .sort((a, b) => b.score - a.score)
+    .map((entry) => entry.voice);
+}
+
 function getBestVoice(lang: 'te-IN' | 'en-IN'): SpeechSynthesisVoice | undefined {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return undefined;
-  const voices = window.speechSynthesis.getVoices();
-  const targetPrefix = lang.startsWith('te') ? 'te' : 'en';
-  return (
-    voices.find((v) => v.lang.toLowerCase() === lang.toLowerCase()) ||
-    voices.find((v) => v.lang.toLowerCase().startsWith(targetPrefix))
-  );
+  const available = getAvailableVoices(lang);
+  if (available.length === 0) return undefined;
+  const preferredUri = getPreferredVoiceURI(lang);
+  if (preferredUri) {
+    const manual = available.find((v) => v.voiceURI === preferredUri);
+    if (manual) return manual;
+  }
+  return available[0];
+}
+
+export function getBestVoiceLabel(lang: 'te-IN' | 'en-IN'): string {
+  const best = getBestVoice(lang);
+  if (!best) return '';
+  return `${best.name} (${best.lang})`;
+}
+
+export function normalizeSpeechText(rawText: string, lang: 'te-IN' | 'en-IN'): string {
+  if (!lang.startsWith('te')) return rawText;
+  return rawText
+    .replace(/\+/g, ' ప్లస్ ')
+    .replace(/[−–]/g, ' మైనస్ ')
+    .replace(/×/g, ' ఇంటూ ')
+    .replace(/÷/g, ' భాగించు ')
+    .replace(/=/g, ' సమానం ');
 }
 
 function attachGlobalLifecycleListeners(): void {
@@ -239,8 +376,9 @@ function attachGlobalLifecycleListeners(): void {
  * Splits longer passages into short sentence chunks so Android Chrome never drops
  * long utterances after ~15s and Pause / Resume / Replay respond cleanly.
  */
-function splitIntoChunks(rawText: string): string[] {
-  const normalized = rawText.replace(/[^\S\r\n]+/g, ' ').trim();
+function splitIntoChunks(rawText: string, lang: 'te-IN' | 'en-IN' = currentLang): string[] {
+  const speechReady = normalizeSpeechText(rawText, lang);
+  const normalized = speechReady.replace(/[^\S\r\n]+/g, ' ').trim();
   if (!normalized) return [];
 
   const parts = normalized
@@ -305,8 +443,8 @@ function speakChunkAt(index: number, activeSession: number): void {
     const utter = new SpeechSynthesisUtterance(chunks[index]);
     utter.lang = match ? match.lang : currentLang;
     if (match) utter.voice = match;
-    utter.rate = currentRate;
-    utter.pitch = 1.05;
+    utter.rate = getTtsRateFor(currentRate);
+    utter.pitch = 1;
 
     utter.onend = () => {
       if (activeSession !== sessionId) return;
@@ -452,11 +590,7 @@ export function resumeSpeech(): void {
   if (activeAudio) {
     const el = activeAudio;
     const activeSession = sessionId;
-    try {
-      el.playbackRate = currentRate;
-    } catch {
-      // Ignore
-    }
+    applyAudioPlaybackRate(el, currentRate);
     setSnapshot({
       ...snapshot,
       status: 'playing',
@@ -482,7 +616,7 @@ export function replaySpeech(): void {
   if (activeAudio && activeAudioSrc) {
     try {
       activeAudio.currentTime = 0;
-      activeAudio.playbackRate = currentRate;
+      applyAudioPlaybackRate(activeAudio, currentRate);
       activeAudio.play().catch(() => {
         disposeActiveAudio();
         startSpeechSynthesis(currentText, currentLang, currentSourceId, activeFallback);
@@ -508,7 +642,7 @@ export function replaySpeech(): void {
     // Ignore
   }
   if (chunks.length === 0) {
-    chunks = splitIntoChunks(currentText);
+    chunks = splitIntoChunks(currentText, currentLang);
   }
   currentChunk = 0;
   speakChunkAt(0, sessionId);
@@ -560,7 +694,7 @@ function startSpeechSynthesis(
   currentLang = lang;
   currentSourceId = sourceId;
   activeFallback = onFallback;
-  chunks = splitIntoChunks(clean);
+  chunks = splitIntoChunks(clean, lang);
   currentChunk = 0;
 
   speakChunkAt(0, activeSession);
@@ -597,7 +731,7 @@ function startAudioFile(
   try {
     const audio = new Audio(audioSrc);
     audio.preload = 'auto';
-    audio.playbackRate = currentRate;
+    applyAudioPlaybackRate(audio, currentRate);
     activeAudio = audio;
     activeAudioSrc = audioSrc;
 

@@ -1,4 +1,4 @@
-import {Search, Volume2, VolumeX} from 'lucide-react';
+import {Search, Volume2, VolumeX, X} from 'lucide-react';
 import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import {SuriSubbuGuide} from './features/guide/SuriSubbuGuide';
 import {DesaGeethaluView} from './features/desageethalu/DesaGeethaluView';
@@ -11,7 +11,13 @@ import {EVS_LESSONS, EVS_MISCONCEPTIONS} from './data/evs';
 import {MATHS_LESSONS, MATHS_MISCONCEPTIONS} from './data/maths';
 import {TELUGU_LESSONS, TELUGU_MISCONCEPTIONS} from './data/telugu';
 import {getTextbookLesson} from './data/textbookIndex';
-import {isAppMuted, setAppMuted, playChime, stopSpeech} from './lib/audio';
+import {
+  getAvailableVoices,
+  isAppMuted,
+  setAppMuted,
+  playChime,
+  stopSpeech,
+} from './lib/audio';
 import {BRAND} from './lib/brand';
 import type {SelfCheckLevel, SubjectId, UnitLesson} from './types/curriculum';
 import {FrontMatterView} from './views/FrontMatterView';
@@ -83,6 +89,25 @@ export default function App() {
     loadJson<StreakState>(STREAK_KEY, {count: 0, lastDate: ''}),
   );
   const [toast, setToast] = useState<string | null>(null);
+  const [missingTeluguVoice, setMissingTeluguVoice] = useState(false);
+  const [voiceBannerDismissed, setVoiceBannerDismissed] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    const synth = window.speechSynthesis;
+    const checkVoices = () => {
+      const all = synth.getVoices();
+      if (all.length === 0) return;
+      setMissingTeluguVoice(getAvailableVoices('te-IN').length === 0);
+    };
+    checkVoices();
+    synth.addEventListener?.('voiceschanged', checkVoices);
+    const timer = window.setTimeout(checkVoices, 800);
+    return () => {
+      synth.removeEventListener?.('voiceschanged', checkVoices);
+      window.clearTimeout(timer);
+    };
+  }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setShowSplash(false), 1850);
@@ -540,6 +565,28 @@ export default function App() {
         </div>
         <div aria-hidden="true" className="h-[5px] w-full bg-[#138808]" />
       </header>
+
+      {missingTeluguVoice && !voiceBannerDismissed && (
+        <div
+          role="status"
+          className="mx-auto w-full max-w-[720px] px-3 pt-3"
+        >
+          <div className="flex items-start justify-between gap-2 rounded-2xl border border-[#f0c766] bg-[#fff8e1] px-3.5 py-2.5 text-xs font-bold text-[#6e4900] shadow-sm">
+            <p className="leading-relaxed">
+              తెలుగు వాయిస్ కోసం: Settings → Text-to-speech → Google → Install voice data →
+              తెలుగు ఇన్‌స్టాల్ చేయండి.
+            </p>
+            <button
+              type="button"
+              onClick={() => setVoiceBannerDismissed(true)}
+              aria-label="సూచనను మూసివేయి"
+              className="shrink-0 rounded-full p-1 text-[#6e4900] hover:bg-[#ffefc2] cursor-pointer"
+            >
+              <X size={16} />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Main Content */}
       <main className="mx-auto w-full max-w-[720px] flex-1 px-3 pt-4 pb-44">
