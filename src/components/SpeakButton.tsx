@@ -45,6 +45,40 @@ const SPEED_META: Record<
   },
 };
 
+export interface SpeechSpeedButtonProps {
+  size?: 'sm' | 'md';
+  onToast?: (msg: string) => void;
+}
+
+export const SpeechSpeedButton: React.FC<SpeechSpeedButtonProps> = ({
+  size = 'md',
+  onToast,
+}) => {
+  const speech = useSpeechState();
+  const speedMeta = SPEED_META[speech.rate] ?? SPEED_META[1];
+
+  const handleSpeedCycle = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const next = cycleSpeechRate();
+    playChime('tap');
+    onToast?.(SPEED_META[next].toast);
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleSpeedCycle}
+      aria-label={`స్పీడ్ ${speedMeta.label} — మార్చడానికి నొక్కండి`}
+      title={speedMeta.title}
+      className={`inline-flex items-center justify-center rounded-xl border font-extrabold tabular-nums active:scale-95 transition whitespace-nowrap shrink-0 cursor-pointer ${
+        size === 'md' ? 'min-h-[44px] px-2.5 text-xs' : 'min-h-[40px] px-2 text-[11px]'
+      } ${speedMeta.className}`}
+    >
+      {speedMeta.label}
+    </button>
+  );
+};
+
 export const SpeakButton: React.FC<SpeakButtonProps> = ({
   text,
   lang = 'te-IN',
@@ -60,7 +94,6 @@ export const SpeakButton: React.FC<SpeakButtonProps> = ({
   const isActive = isSpeechActiveFor(speech, sourceId, cleanText, lang);
   const isPlaying = isActive && speech.status === 'playing';
   const isPaused = isActive && speech.status === 'paused';
-  const speedMeta = SPEED_META[speech.rate] ?? SPEED_META[1];
 
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -68,26 +101,9 @@ export const SpeakButton: React.FC<SpeakButtonProps> = ({
     speakText(text, lang, onToast, {sourceId, toggle: true, audioSrc});
   };
 
-  const handleSpeedCycle = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    const next = cycleSpeechRate();
-    playChime('tap');
-    onToast?.(SPEED_META[next].toast);
-  };
-
   const shouldShowSpeed = Boolean(label) || showSpeed;
   const speedButton = shouldShowSpeed ? (
-    <button
-      type="button"
-      onClick={handleSpeedCycle}
-      aria-label={`స్పీడ్ ${speedMeta.label} — మార్చడానికి నొక్కండి`}
-      title={speedMeta.title}
-      className={`inline-flex items-center justify-center rounded-xl border font-extrabold tabular-nums active:scale-95 transition whitespace-nowrap shrink-0 cursor-pointer ${
-        label || size === 'md' ? 'min-h-[44px] px-2.5 text-xs' : 'min-h-[40px] px-2 text-[11px]'
-      } ${speedMeta.className}`}
-    >
-      {speedMeta.label}
-    </button>
+    <SpeechSpeedButton size={label || size === 'md' ? 'md' : 'sm'} onToast={onToast} />
   ) : null;
 
   if (label) {

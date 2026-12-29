@@ -154,7 +154,7 @@ export const BiSpeakButton: React.FC<BiSpeakButtonProps> = ({
 
   return (
     <div className="inline-flex items-center gap-1 shrink-0">
-      {showSpeed && <SpeechSpeedButton size={size} />}
+      {showSpeed && <SpeechSpeedButton size={size} onToast={onToast} />}
       {en && <MiniLangSpeak tag="EN" text={en} lang="en-IN" onToast={onToast} />}
       {te && <MiniLangSpeak tag="TE" text={te} lang="te-IN" onToast={onToast} />}
     </div>
