@@ -61,7 +61,12 @@ export const SpeechSpeedButton: React.FC<SpeechSpeedButtonProps> = ({
     e.stopPropagation();
     const next = cycleSpeechRate();
     playChime('tap');
-    onToast?.(SPEED_META[next].toast);
+    const msg = SPEED_META[next].toast;
+    if (onToast) {
+      onToast(msg);
+    } else if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('dmb-toast', {detail: msg}));
+    }
   };
 
   return (

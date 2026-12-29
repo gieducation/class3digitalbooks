@@ -180,6 +180,15 @@ export default function App() {
     }, 2400);
   }, []);
 
+  useEffect(() => {
+    const onGlobalToast = (e: Event) => {
+      const detail = (e as CustomEvent<string>).detail;
+      if (typeof detail === 'string' && detail) showToast(detail);
+    };
+    window.addEventListener('dmb-toast', onGlobalToast);
+    return () => window.removeEventListener('dmb-toast', onGlobalToast);
+  }, [showToast]);
+
   const allMisconceptions = useMemo(
     () => [
       ...TELUGU_MISCONCEPTIONS,
